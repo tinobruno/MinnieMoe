@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /download/
+Disallow: /api/
+
+# Statutory EU TDM Opt-Out for Non-Reciprocal Closed AI Crawlers (AI-GPL v1.0 / EU AI Act Art. 53(1)(c))
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+Disallow: /

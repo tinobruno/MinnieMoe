@@ -7,6 +7,32 @@ const DEFAULT_URLS = {
   mac: 'https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-macos-arm64.dmg',
 };
 
+const BOT_UA_RE =
+  /bot|crawl|spider|slurp|archiver|curl|wget|python|go-http-client|java\/|axios|node-fetch|undici|headless|phantom|lighthouse|pagespeed|gtmetrix|facebookexternalhit|facebot|linkedinbot|twitterbot|slackbot|discordbot|whatsapp|telegrambot|applebot|bingpreview|embedly|quora|pinterest|uptimerobot|pingdom|statuscake|datadog|censys|shodan|zgrab|scanner/i;
+
+function isBotOrPrefetch(request) {
+  const ua = (request.headers.get('User-Agent') || '').trim();
+  if (!ua || ua.length < 12 || BOT_UA_RE.test(ua)) return true;
+
+  const purpose = (
+    request.headers.get('Purpose') ||
+    request.headers.get('Sec-Purpose') ||
+    request.headers.get('X-Purpose') ||
+    request.headers.get('X-Moz') ||
+    ''
+  ).toLowerCase();
+  if (purpose.includes('prefetch') || purpose.includes('preview') || purpose.includes('prerender')) {
+    return true;
+  }
+  return false;
+}
+
+function usesGitHubReleases(env) {
+  const w = (env.WIN_INSTALLER_URL || DEFAULT_URLS.windows).toLowerCase();
+  const m = (env.MAC_INSTALLER_URL || DEFAULT_URLS.mac).toLowerCase();
+  return w.includes('github.com/tinobruno/minniemoe/') || m.includes('github.com/tinobruno/minniemoe/');
+}
+
 function jsonRes(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
@@ -31,17 +57,20 @@ async function fetchGitHubReleaseCounts() {
       },
       cf: { cacheTtl: 60, cacheEverything: true },
     });
-    if (!res.ok) return { total: 0, windows: 0, mac: 0 };
+    if (!res.ok) return { ok: false, hasReleases: false, total: 0, windows: 0, mac: 0 };
     const releases = await res.json();
     let total = 0;
     let windows = 0;
     let mac = 0;
+    let hasAssets = false;
     if (Array.isArray(releases)) {
       for (const rel of releases) {
+        if (rel.draft) continue;
         for (const asset of rel.assets || []) {
-          const n = Number(asset.download_count || 0);
           const name = String(asset.name || '').toLowerCase();
-          if (name.endsWith('.txt') || name.endsWith('.sha256')) continue;
+          if (name.endsWith('.txt') || name.endsWith('.sha256') || name.endsWith('.md')) continue;
+          hasAssets = true;
+          const n = Number(asset.download_count || 0);
           total += n;
           if (name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip')) {
             windows += n;
@@ -51,9 +80,9 @@ async function fetchGitHubReleaseCounts() {
         }
       }
     }
-    return { total, windows, mac };
+    return { ok: true, hasReleases: hasAssets, total, windows, mac };
   } catch (_) {
-    return { total: 0, windows: 0, mac: 0 };
+    return { ok: false, hasReleases: false, total: 0, windows: 0, mac: 0 };
   }
 }
 
@@ -69,30 +98,37 @@ export default {
       const targetUrl =
         (os === 'windows' ? env.WIN_INSTALLER_URL : env.MAC_INSTALLER_URL) || DEFAULT_URLS[os];
 
-      if (env.MINNIE_KV) {
-        const kv = env.MINNIE_KV;
-        const country = request.headers.get('CF-IPCountry') || 'XX';
-        const refHost = (() => {
-          try {
-            const r = request.headers.get('Referer');
-            return r ? new URL(r).hostname : 'direct';
-          } catch (_) {
-            return 'direct';
-          }
-        })();
-
-        const inc = async (key) => {
-          const cur = parseInt((await kv.get(key)) || '0', 10) || 0;
-          await kv.put(key, String(cur + 1));
-        };
-
+      // Only log human clicks in MINNIE_KV (skip crawlers/prefetchers, and skip pre-release 404s)
+      if (env.MINNIE_KV && !isBotOrPrefetch(request)) {
         ctx.waitUntil(
-          Promise.all([
-            inc('downloads:total'),
-            inc(`downloads:${os}`),
-            inc(`country:${country}`),
-            inc(`ref:${refHost}`),
-          ])
+          (async () => {
+            if (usesGitHubReleases(env)) {
+              const gh = await fetchGitHubReleaseCounts();
+              if (gh.ok && !gh.hasReleases) return; // Release not uploaded yet — don't count 404 clicks
+            }
+            const kv = env.MINNIE_KV;
+            const country = request.headers.get('CF-IPCountry') || 'XX';
+            const refHost = (() => {
+              try {
+                const r = request.headers.get('Referer');
+                return r ? new URL(r).hostname : 'direct';
+              } catch (_) {
+                return 'direct';
+              }
+            })();
+
+            const inc = async (key) => {
+              const cur = parseInt((await kv.get(key)) || '0', 10) || 0;
+              await kv.put(key, String(cur + 1));
+            };
+
+            await Promise.all([
+              inc('downloads:total'),
+              inc(`downloads:${os}`),
+              inc(`country:${country}`),
+              inc(`ref:${refHost}`),
+            ]);
+          })()
         );
       }
 
@@ -100,9 +136,13 @@ export default {
     }
 
     // 2. GET /api/stats
+    // Authoritative public counter: uses GitHub Releases real binary download_count
+    // whenever hosted on tinobruno/MinnieMoe Releases (falling back to KV only if hosted elsewhere).
     if (method === 'GET' && path === '/api/stats') {
       const gh = await fetchGitHubReleaseCounts();
+      const ghMode = usesGitHubReleases(env);
       const kv = env.MINNIE_KV;
+
       if (!kv) {
         return jsonRes({
           downloads_total: gh.total,
@@ -125,10 +165,18 @@ export default {
         kv.get(`like:${ipHash}`),
       ]);
 
+      const kvTotal = parseInt(total || '0', 10) || 0;
+      const kvWin = parseInt(win || '0', 10) || 0;
+      const kvMac = parseInt(mac || '0', 10) || 0;
+
+      const pubTotal = ghMode && gh.ok ? gh.total : Math.max(kvTotal, gh.total);
+      const pubWin = ghMode && gh.ok ? gh.windows : Math.max(kvWin, gh.windows);
+      const pubMac = ghMode && gh.ok ? gh.mac : Math.max(kvMac, gh.mac);
+
       return jsonRes({
-        downloads_total: Math.max(parseInt(total || '0', 10) || 0, gh.total),
-        downloads_windows: Math.max(parseInt(win || '0', 10) || 0, gh.windows),
-        downloads_mac: Math.max(parseInt(mac || '0', 10) || 0, gh.mac),
+        downloads_total: pubTotal,
+        downloads_windows: pubWin,
+        downloads_mac: pubMac,
         likes_total: parseInt(likes || '0', 10) || 0,
         liked: Boolean(likedMarker),
         checksums: env.RELEASE_CHECKSUMS || null,
@@ -137,6 +185,10 @@ export default {
 
     // 3. POST /api/like
     if (method === 'POST' && path === '/api/like') {
+      if (isBotOrPrefetch(request)) {
+        return jsonRes({ ok: false, error: 'Automated requests ignored' }, 403);
+      }
+
       const kv = env.MINNIE_KV;
       if (!kv) {
         return jsonRes({ ok: true, liked: true, likes_total: 1 });
@@ -196,7 +248,7 @@ export default {
       return jsonRes({ ok: true });
     }
 
-    // 5. GET /api/admin?key=<ADMIN_KEY>
+    // 5. GET /api/admin?key=<ADMIN_KEY>[&reset_downloads=1]
     if (method === 'GET' && path === '/api/admin') {
       const key = url.searchParams.get('key') || '';
       if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) {
@@ -208,7 +260,22 @@ export default {
         return jsonRes({ error: 'MINNIE_KV binding not configured' }, 500);
       }
 
-      const [total, win, mac, likes, waitlistKeys, countryKeys, refKeys] = await Promise.all([
+      if (url.searchParams.get('reset_downloads') === '1') {
+        const [cKeys, rKeys] = await Promise.all([
+          kv.list({ prefix: 'country:', limit: 200 }),
+          kv.list({ prefix: 'ref:', limit: 200 }),
+        ]);
+        await Promise.all([
+          kv.put('downloads:total', '0'),
+          kv.put('downloads:windows', '0'),
+          kv.put('downloads:mac', '0'),
+          ...cKeys.keys.map((k) => kv.delete(k.name)),
+          ...rKeys.keys.map((k) => kv.delete(k.name)),
+        ]);
+      }
+
+      const [gh, total, win, mac, likes, waitlistKeys, countryKeys, refKeys] = await Promise.all([
+        fetchGitHubReleaseCounts(),
         kv.get('downloads:total'),
         kv.get('downloads:windows'),
         kv.get('downloads:mac'),
@@ -245,7 +312,13 @@ export default {
       );
 
       return jsonRes({
-        counters: {
+        github_release_downloads: {
+          has_releases: gh.hasReleases,
+          total: gh.total,
+          windows: gh.windows,
+          mac: gh.mac,
+        },
+        kv_click_counters: {
           downloads_total: parseInt(total || '0', 10) || 0,
           downloads_windows: parseInt(win || '0', 10) || 0,
           downloads_mac: parseInt(mac || '0', 10) || 0,
