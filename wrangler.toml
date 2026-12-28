@@ -1,9 +1,14 @@
 name = "minniemoe-ai"
-pages_build_output_dir = "public"
+main = "./src/worker.js"
 compatibility_date = "2026-12-01"
 
-# Bind your Cloudflare KV namespace named MINNIE_KV in the Cloudflare Pages dashboard
-# (Settings -> Bindings -> Add -> KV Namespace -> MINNIE_KV), or uncomment below for CLI deploys:
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/download/*"]
+
+# Bind your Cloudflare KV namespace named MINNIE_KV in the Cloudflare Worker dashboard
+# (Settings -> Bindings -> Add -> KV Namespace -> Variable name: MINNIE_KV):
 # [[kv_namespaces]]
 # binding = "MINNIE_KV"
 # id = "<YOUR_KV_NAMESPACE_ID>"
