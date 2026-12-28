@@ -1,0 +1,64 @@
+<h1 align="center">MinnieMoe</h1>
+
+<p align="center">
+  <b>Your Personal AI Studio, Engineered on Bare Metal (AI4ALL) — €0.00 / Token Forever.</b><br>
+  <a href="https://minniemoe.ai"><b>minniemoe.ai</b></a> ·
+  <a href="https://github.com/tinobruno/MinnieMoe/releases/latest"><b>Download Windows &amp; Mac</b></a> ·
+  <a href="https://huggingface.co/TinoBruno"><b>1-Click Model Packs</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tinobruno/MinnieMoe/releases/latest">
+    <img src="https://img.shields.io/github/v/release/tinobruno/MinnieMoe?label=Latest%20Release&color=121317" alt="Latest Release">
+  </a>
+  <a href="https://github.com/tinobruno/MinnieMoe/releases">
+    <img src="https://img.shields.io/github/downloads/tinobruno/MinnieMoe/total?label=Total%20Downloads&color=2563eb" alt="Total Downloads">
+  </a>
+  <a href="https://minniemoe.ai">
+    <img src="https://img.shields.io/badge/Tokens-%E2%82%AC0.00%20Forever-16a34a" alt="€0.00/Token Forever">
+  </a>
+</p>
+
+---
+
+## ⬇️ Official Desktop Downloads (`v2.10`)
+
+Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, powered by the bare-metal C++17 **`Moecher` / `MinnieTheMoEcher`** runtime) runs private chat, long-term local memory, self-healing live apps & 3D scenes, an authenticated browser assistant, and native GPU image, video & speech synthesis — **100% locally on the Windows PC or Apple Silicon Mac you already own**, with `0` Python, `0` Node.js, and `0` Docker dependencies.
+
+| Platform | Official Download | Supported Hardware |
+| :--- | :--- | :--- |
+| **🪟 Windows 10 / 11 (64-bit)** | [**`Minnie-Setup-v2.10-win-x64.exe`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10-win-x64.exe) *(GUI Installer)*<br>[`Minnie-v2.10-win-x64-portable.zip`](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-win-x64-portable.zip) *(Portable ZIP)* | **NVIDIA GeForce RTX** (`CUDA`), **AMD Radeon RX** (`RDNA 3/4 HIP`), & **Universal Multi-ISA CPU** (`AVX-512` / `AVX-VNNI` / `AVX2` + Intel iGPU) |
+| **🍏 macOS 15+ (Apple Silicon)** | [**`Minnie-v2.10-macos-arm64.dmg`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-macos-arm64.dmg) | **Apple Silicon `M1 – M6`** (`Native Metal`) |
+
+### `v2.10` Windows SHA-256 Checksums
+```text
+6e5e6b6771fe4c5640ee1a834a213998e20fae5beff796e06357aa92191e34e5  Minnie-Setup-v2.10-win-x64.exe
+3bed1f4f686e438d694679445abcaa63870f1580f4200b01dd7c1a7d3bd3a205  Minnie-v2.10-win-x64-portable.zip
+```
+
+---
+
+## ✨ What You Can Do Out of the Box
+
+- **💬 Unlimited Private Chat & Local Memory** — Analyze private documents, PDFs, invoices, and images offline with zero monthly subscriptions or quota lockouts.
+- **🎨 Native GPU Creative Studio** — Generate `1024×1024` artwork, labeled scientific diagrams, AI Director video clips, natural voiceovers, and audio effects directly on an 8–16 GB PC or Mac.
+- **✨ Self-Healing Apps & Interactive 3D Workbench** — Build live HTML5/JS/WebGL2 apps that auto-detect and repair runtime errors in 1 click, plus sculpt PBR 3D assets with direct `.GLB` / `.OBJ` export.
+- **🌐 Logged-In Browser Assistant** — Sign into everyday web apps once inside an OS-encrypted local browser tab with a mandatory Human Approval Queue for every outbound action.
+- **⚡ `0 MB` Extra-VRAM Multitasking** — Ask parallel Side Questions while background assistants work on a single GPU.
+
+---
+
+## ⭐ Support Independent `AI4ALL` & Feedback
+
+If **MinnieMoe** saves you from another monthly token subscription:
+- **Drop a ⭐ Star on this repository** and a **❤️ Like on [minniemoe.ai](https://minniemoe.ai)** to help more people discover free local AI!
+- **Bug Reports, Hardware Speeds & Ideas**: Open an issue in [**GitHub Issues**](https://github.com/tinobruno/MinnieMoe/issues).
+
+---
+
+## 🛡️ License & Notices
+
+Copyright © 2026 **Tino Bruno** ([minniemoe.ai](https://minniemoe.ai) · [tinobruno.eu](https://tinobruno.eu)).
+- Official prebuilt **MinnieMoe** desktop releases are governed by the [**Official Binary End-User License Agreement (`EULA.txt`)**](EULA.txt) (including statutory Text and Data Mining reservation under EU Directive 2019/790 Art. 4(3) & EU AI Act Art. 53(1)(c)).
+- Permissive third-party component attributions are listed in [**`THIRD_PARTY_NOTICES.md`**](THIRD_PARTY_NOTICES.md).
+- Powered by the [**MinnieTheMoEcher**](https://github.com/tinobruno/MinnieTheMoEcher) bare-metal runtime architecture ([AI-GPL v1.0](https://ai-gpl.org/licenses/1.0)).

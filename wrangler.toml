@@ -1,0 +1,13 @@
+name = "minniemoe-ai"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+# Bind your Cloudflare KV namespace named MINNIE_KV in the Cloudflare Pages dashboard
+# (Settings -> Bindings -> Add -> KV Namespace -> MINNIE_KV), or uncomment below for CLI deploys:
+# [[kv_namespaces]]
+# binding = "MINNIE_KV"
+# id = "<YOUR_KV_NAMESPACE_ID>"
+
+[vars]
+WIN_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10-win-x64.exe"
+MAC_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-macos-arm64.dmg"

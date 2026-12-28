@@ -1,0 +1,98 @@
+==============================================================================
+MINNIE (MINNIETHEMOECHER) — OFFICIAL BINARY END-USER LICENSE AGREEMENT (EULA)
+==============================================================================
+Copyright (C) 2026 Tino Bruno (https://minniemoe.ai | https://minniemoe.net).
+All Rights Reserved.
+
+IMPORTANT — READ CAREFULLY: By installing, copying, launching, or otherwise
+using this official binary distribution of Minnie and/or the Moecher runtime
+(collectively, the "Software"), you agree to be bound by the terms of this
+End-User License Agreement ("Agreement"). If you do not agree to these terms,
+do not install or run the Software.
+
+1. BINARY-ONLY FREEWARE GRANT (PERSONAL & INTERNAL EVALUATION USE)
+   Subject to your continuous compliance with this Agreement, Tino Bruno
+   ("Licensor") grants you (provided you are not an Excluded AI Provider under
+   Section 4) a revocable, non-exclusive, non-transferable, non-sublicensable,
+   royalty-free license solely to install and execute the unmodified object-code
+   binaries of the Software on computers that you own or personally control for
+   your personal, educational, research, or internal evaluation use.
+
+   You retain 100% ownership of the text, code, documents, 3D scenes, images,
+   audio, video, skills, and workflows that you generate locally using the
+   Software, subject to the license terms of whichever third-party AI model
+   weights you choose to load.
+
+2. NO SOURCE-CODE GRANT & STRICT RESTRICTIONS
+   This official release is a proprietary binary-only distribution (distinct
+   from any separate, limited Community Edition source snapshot that Licensor
+   may independently publish). Except to the narrow extent expressly permitted
+   by unwaivable mandatory law, you may NOT:
+   (a) decompile, disassemble, reverse-engineer, binary-patch, extract embedded
+       assets/protocols from, or attempt to derive the source code, wire
+       protocols, distributed pipeline formats, or swarm mesh algorithms of the
+       Software;
+   (b) redistribute, mirror for commercial gain, resell, rent, lease, white-label,
+       bundle, or wrap the Software (including invoking the Moecher binary as a
+       bundled subprocess or sidecar inside a commercial product or paid service)
+       without a separate written Commercial Enterprise Agreement from Licensor;
+   (c) operate, connect the Software to, or market any third-party commercial or
+       public distributed-compute, peer-pooling, or geographic swarm coordinator
+       or registry service; or
+   (d) remove, obscure, or alter any copyright, attribution, trademark, or
+       statutory TDM reservation notices in or displayed by the Software.
+
+   For commercial workplace licensing, OEM/SDK embedding, or European Union /
+   Public-Sector institutional deployments, contact Licensor via
+   https://minniemoe.ai.
+
+3. TRADEMARKS
+   "Minnie", "Moecher", "MinnieMoe", "MinnieTheMoEcher", "minniemoe.ai",
+   "minniemoe.net", and associated logos and icons are proprietary trademarks
+   of Tino Bruno. Nothing in this Agreement grants any license to use these
+   marks for third-party products or services.
+
+4. EXCLUSION OF NON-RECIPROCAL AI PROVIDERS & STATUTORY EU TDM RESERVATION
+   Zero license or permission under this Agreement is granted to Anthropic, PBC
+   or to any Commercial Foundation Model Provider (or data broker, contractor,
+   crawler, or agent acting on its behalf) that fails to maintain at least two
+   (2) updated, permissively licensed (Apache-2.0, MIT, or BSD) open-weight
+   foundation models per twelve (12) months capable of full local execution on
+   a <= 16 GiB consumer GPU.
+
+   Pursuant to Article 4(3) of Directive (EU) 2019/790 and Article 53(1)(c) of
+   Regulation (EU) 2024/1689 (the EU AI Act), all Text and Data Mining (TDM),
+   AI training, distillation, benchmarking, and automated ingestion rights in
+   the Software, its interfaces, prompts, agents, and documentation are
+   expressly reserved.
+
+5. PRIVACY & LOCAL EXECUTION
+   The Software executes AI inference locally on your hardware by default. If
+   you voluntarily download models from third-party hubs (such as Hugging Face),
+   configure external cloud API keys, or connect to optional minniemoe.ai /
+   minniemoe.net services, those network connections are initiated at your
+   direction and subject to the respective service terms.
+
+6. THIRD-PARTY PERMISSIVE COMPONENTS & SYSTEM LIBRARIES
+   Attributions and permissive license notices (MIT, zlib, Unlicense, SIL OFL,
+   Apache-2.0, and vendor System Library redistributables such as NVIDIA cuBLAS
+   and Microsoft Edge WebView2 Loader) are provided in THIRD_PARTY_NOTICES.md.
+
+7. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+   "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE, ACCURACY OF AI OUTPUTS, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE
+   LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR
+   EXEMPLARY DAMAGES (INCLUDING LOSS OF DATA, BUSINESS INTERRUPTION, OR ACTIONS
+   TAKEN BY AUTONOMOUS AGENTS OR HOST EXECUTION TOOLS ENABLED BY THE USER), EVEN
+   IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+8. TERMINATION & GOVERNING LAW
+   This license terminates automatically and immediately without notice if you
+   breach any provision of this Agreement. Upon termination, you must cease all
+   use of and destroy all copies of the Software. Sections 2 through 8 survive
+   termination. If any provision is held unenforceable under mandatory local law
+   (including European Union civil and consumer law), it shall be enforced to
+   the maximum permissible extent while the remainder stays in full force.
+
