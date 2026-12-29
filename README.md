@@ -3,6 +3,7 @@
 <p align="center">
   <b>Your Personal AI Studio, Engineered on Bare Metal (AI4ALL) — €0.00 / Token Forever.</b><br>
   <a href="https://minniemoe.ai"><b>minniemoe.ai</b></a> ·
+  <a href="https://minniemoe.ai/manual/"><b>Visual User Manual</b></a> ·
   <a href="https://github.com/tinobruno/MinnieMoe/releases/latest"><b>Download Windows &amp; Mac</b></a> ·
   <a href="https://huggingface.co/TinoBruno"><b>1-Click Model Packs</b></a>
 </p>
@@ -32,8 +33,8 @@ Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, 
 
 ### `v2.10` Windows SHA-256 Checksums
 ```text
-6e5e6b6771fe4c5640ee1a834a213998e20fae5beff796e06357aa92191e34e5  Minnie-Setup-v2.10-win-x64.exe
-3bed1f4f686e438d694679445abcaa63870f1580f4200b01dd7c1a7d3bd3a205  Minnie-v2.10-win-x64-portable.zip
+708fdc1a7239f0ba1446e51b5ff4497b5824d08cb50f05e8ce6a1ac95944ec63  Minnie-Setup-v2.10-win-x64.exe
+1b5508f0553681e571704bed38e69c1605e33507bc05cce16181f4a5c7583334  Minnie-v2.10-win-x64-portable.zip
 ```
 
 ---
@@ -45,6 +46,26 @@ Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, 
 - **✨ Self-Healing Apps & Interactive 3D Workbench** — Build live HTML5/JS/WebGL2 apps that auto-detect and repair runtime errors in 1 click, plus sculpt PBR 3D assets with direct `.GLB` / `.OBJ` export.
 - **🌐 Logged-In Browser Assistant** — Sign into everyday web apps once inside an OS-encrypted local browser tab with a mandatory Human Approval Queue for every outbound action.
 - **⚡ `0 MB` Extra-VRAM Multitasking** — Ask parallel Side Questions while background assistants work on a single GPU.
+
+---
+
+## 📖 Repeatable Visual User Manual (`public/manual/`)
+
+The illustrated 12-chapter **Minnie User Manual** (`minniemoe.ai/manual/`) renders every screen, tab, drawer, and modal directly from the live `MinnieTheMoEcher-DEV` Launcher Hub (`installer/shared/launcher_hub.hpp`) and Studio WebUI (`web/`) in **both Light Mode and Dark Mode** (`2×` Retina `.webp`), with zero external Python package dependencies.
+
+Whenever features or UI screens change in `MinnieTheMoEcher-DEV`, regenerate all 66 Light/Dark screenshots, HTML chapters, and the `Ctrl+K` search index in one command:
+
+```powershell
+python scripts/generate_manual.py
+# Or rebuild HTML & search index only (skipping headless Chrome capture):
+python scripts/generate_manual.py --skip-capture
+# Or re-render specific scene(s) only:
+python scripts/generate_manual.py --only 04_live_preview_autofix 10_swarm_overview
+```
+
+### Automatic Sync on `develop` Push (`MinnieTheMoEcher-DEV` → `MinnieMoe`)
+- **Smart Incremental Sync & Feature Coverage Audit**: `python scripts/sync_from_develop.py --strict --commit` hashes `launcher_hub.hpp` and `web/*`, detects any brand-new undocumented tabs/workflows/modals/tools, selectively re-renders Light & Dark screenshots, and commits locally in `MinnieMoe` (without pushing live until you run `git push`).
+- **Local Git `pre-push` Hook Installer**: `python scripts/install_develop_hook.py` installs `.git/hooks/pre-push` into `../MinnieTheMoEcher`.
 
 ---
 

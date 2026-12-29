@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<!--
+  Official Minnie User Manual — Generated repeatably from MinnieTheMoEcher-DEV WebUI
+  Copyright (c) 2026 Tino Bruno — Sovereign Artificial Intelligence Lab • Brussels, Belgium
+  https://minniemoe.ai | https://tinobruno.eu
+-->
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 04: Self-Healing Live Apps, &lt;&gt; Code IDE &amp; Console (1-Click 🔧 Fix) — Minnie User Manual</title>
+  <meta name="description" content="Describe a calculator, financial simulator, interactive chart, or 2D/WebGL2 game in plain language. Minnie runs it immediately inside a live sandbox, intercepts any runtime JavaScript or shader errors, and surgically patches bugs in one click." />
+  <meta property="og:title" content="Chapter 04: Self-Healing Live Apps, &lt;&gt; Code IDE &amp; Console (1-Click 🔧 Fix) — Minnie User Manual" />
+  <meta property="og:description" content="Describe a calculator, financial simulator, interactive chart, or 2D/WebGL2 game in plain language. Minnie runs it immediately inside a live sandbox, intercepts any runtime JavaScript or shader errors, and surgically patches bugs in one click." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://minniemoe.ai/manual/04-live-apps-and-autofix.html" />
+  <meta property="og:image" content="https://minniemoe.ai/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="tdm-reservation" content="1" />
+  <meta name="tdm-policy" content="https://ai-gpl.org/licenses/1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400..700&family=Google+Sans+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/manual/manual.css" />
+</head>
+<body class="manual-body">
+  <header class="site-header manual-header">
+    <div class="nav-inner">
+      <div class="manual-header-left">
+        <button type="button" class="manual-sidebar-toggle" id="manual-sidebar-toggle" aria-label="Toggle Manual Chapters">
+          <span>☰</span><span>Chapters</span>
+        </button>
+        <a href="/manual/" class="brand-logo" title="Minnie User Manual Home">
+          <svg class="brand-mark-svg" viewBox="0 0 1024 1024" aria-hidden="true">
+  <rect x="44" y="44" width="936" height="936" rx="212" fill="#121317" />
+  <g transform="translate(512, 516) scale(0.96) translate(-512, -525)">
+    <path d="M 228.3 768 L 215.6 282 L 512 488 L 808.4 282 L 795.7 768" fill="none" stroke="#ffffff" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 336.1 544.8 C 321.0 535.6, 311.4 523.8, 308.6 511.9 C 317.6 521.2, 328.6 529.7, 347.1 535.6 Z" fill="#ffffff"/>
+    <path d="M 323.8 569.8 C 310.7 564.6, 301.8 555.4, 299.0 544.8 C 308.6 552.1, 318.3 558.0, 332.0 559.3 Z" fill="#ffffff"/>
+    <ellipse cx="387" cy="637" rx="81" ry="131" fill="#ffffff"/>
+    <ellipse cx="387" cy="641.6" rx="34" ry="64" fill="#121317"/>
+    <path d="M 687.9 544.8 C 703.0 535.6, 712.6 523.8, 715.4 511.9 C 706.4 521.2, 695.4 529.7, 676.9 535.6 Z" fill="#ffffff"/>
+    <path d="M 700.2 569.8 C 713.3 564.6, 722.2 555.4, 725.0 544.8 C 715.4 552.1, 705.7 558.0, 692.0 559.3 Z" fill="#ffffff"/>
+    <ellipse cx="637" cy="637" rx="81" ry="131" fill="#ffffff"/>
+    <g transform="translate(637, 641.6)">
+      <path d="M -32.34 -19.78 A 34 64 0 1 1 -32.34 19.78 L 8.84 0 Z" fill="#121317"/>
+    </g>
+  </g>
+</svg>
+          <span class="brand-name">Minnie</span>
+          <span class="brand-badge">USER MANUAL • v2.10</span>
+        </a>
+        <a href="/" class="manual-home-crumb" title="Back to minniemoe.ai Home">← minniemoe.ai</a>
+      </div>
+
+      <button type="button" class="manual-search-trigger" onclick="openManualSearch()" aria-label="Search User Manual">
+        <span class="search-lbl">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search functions, tabs, tools...</span>
+        </span>
+        <span class="kbd-pill">Ctrl K</span>
+      </button>
+
+      <div class="nav-cta-group">
+        <div class="ui-theme-pill" role="group" aria-label="Minnie UI Screenshot Theme">
+          <button type="button" class="active" data-set-ui-theme="light" onclick="setManualUiTheme('light')" title="Show Minnie UI screenshots in Light Mode">☀️ Light UI</button>
+          <button type="button" data-set-ui-theme="dark" onclick="setManualUiTheme('dark')" title="Show Minnie UI screenshots in Dark Studio Mode">🌙 Dark UI</button>
+        </div>
+        <a href="/#download" class="btn btn-sm btn-dark">Download</a>
+      </div>
+    </div>
+  </header>
+  <div class="manual-shell">
+    <aside class="manual-sidebar" id="manual-sidebar" aria-label="Manual Navigation">
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">User Manual</div>
+        <ul class="sidebar-chapter-list">
+          <li><a href="/manual/" class="sidebar-chapter-link"><span class="sidebar-ch-num">00</span><span>Manual Overview &amp; Fast Start</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part I — Getting Started &amp; Everyday Chat</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/01-getting-started.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">01</span><span>First Launch &amp; Model Hub</span></a>
+          </li>
+          <li>
+            <a href="/manual/02-chat-and-vision.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">02</span><span>Private Chat &amp; Vision</span></a>
+          </li>
+          <li>
+            <a href="/manual/03-parallel-multitasking.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">03</span><span>0 MB Multitasking &amp; Side Questions</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part II — Live Apps, 3D &amp; Creative Media</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/04-live-apps-and-autofix.html" class="sidebar-chapter-link active"><span class="sidebar-ch-num">04</span><span>Live Apps, Code IDE &amp; 1-Click Fix</span></a>
+            <ul class="sidebar-subnav">
+              <li><a href="#live-preview-and-autofix">Live App Preview &amp; Self-Healing 1-Click 🔧 Fix</a></li>
+              <li><a href="#builtin-code-ide">Built-In &lt;&gt; Code IDE Editor (Find &amp; Replace, Format &amp; Run)</a></li>
+              <li><a href="#runtime-console-analyzer">Live Runtime Console Analyzer</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="/manual/05-3d-studio.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">05</span><span>Interactive 3D Studio</span></a>
+          </li>
+          <li>
+            <a href="/manual/06-creative-studio.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">06</span><span>Creative Studio (Image, Video &amp; Voice)</span></a>
+          </li>
+          <li>
+            <a href="/manual/07-playlists-and-media.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">07</span><span>Playlists &amp; Media Dock</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part III — Browser, Autonomous Agents &amp; Memory</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/08-browser-assistant.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">08</span><span>Logged-In Browser Assistant</span></a>
+          </li>
+          <li>
+            <a href="/manual/09-agent-studio.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">09</span><span>Agent Studio, Memory &amp; WhatsApp</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part IV — Multi-Device Swarm, Telemetry &amp; Power Tools</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/10-swarm-and-mobile.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">10</span><span>LAN Swarm, Pipeline &amp; Phone App</span></a>
+          </li>
+          <li>
+            <a href="/manual/11-server-and-experts.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">11</span><span>Server, KV Cache &amp; MoE Experts</span></a>
+          </li>
+          <li>
+            <a href="/manual/12-settings-and-mcp.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">12</span><span>Settings, Search &amp; MCP Tools</span></a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <main class="manual-main">
+      <div class="chapter-hero">
+        <div class="chapter-eyebrow"><span>CHAPTER 04 • CLOSED-LOOP APP STUDIO</span></div>
+        <h1 class="chapter-title">Self-Healing Live Apps, &lt;&gt; Code IDE &amp; Console (1-Click 🔧 Fix)</h1>
+        <p class="chapter-lead">Describe a calculator, financial simulator, interactive chart, or 2D/WebGL2 game in plain language. Minnie runs it immediately inside a live sandbox, intercepts any runtime JavaScript or shader errors, and surgically patches bugs in one click.</p>
+        <div class="chapter-pills"><span class="chapter-pill">Live HTML5 / WebGL2 Sandbox</span><span class="chapter-pill">1-Click 🔧 Fix</span><span class="chapter-pill">Responsive Viewport Tester</span><span class="chapter-pill">Built-In &lt;&gt; Code IDE</span><span class="chapter-pill">Runtime Console Analyzer</span></div>
+      </div>
+      <section class="manual-section" id="live-preview-and-autofix">
+        <h2>1. Live App Preview &amp; Self-Healing 1-Click 🔧 Fix <a href="#live-preview-and-autofix" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Most AI chatbots dump raw code into chat and leave you to copy-paste it into files and debug blank screens yourself. Whenever Minnie generates an HTML, SVG, Canvas, or WebGL2 application, the <strong>Preview</strong> workbench opens automatically on the right and executes the live app immediately:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Workspace Panel → Live Preview &amp; 1-Click Fix Bar</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/04_live_preview_autofix.light.webp" data-light="/manual/assets/04_live_preview_autofix.light.webp" data-dark="/manual/assets/04_live_preview_autofix.dark.webp" alt="Minnie Studio → Workspace Panel → Live Preview &amp; 1-Click Fix Bar" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Interactive apps run live beside your conversation. If any runtime bug occurs when you click a button or drag a slider, Minnie surfaces an instant red error pill with a 1-click &#x27;🔧 Fix&#x27; button.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Workspace Studio Tab Strip</strong>Switch effortlessly between Preview, &lt;&gt; Code, 3D Studio, Creative Studio, Playlists, Agents, Browser, Console, Server, Swarm, and Settings.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Self-Healing Error &amp; 🔧 Fix Bar</strong>Appears automatically the instant an uncaught JS exception, broken DOM lookup, or WebGL shader error happens.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>Responsive Viewport Controls</strong>Test your app at Desktop, Tablet, or Mobile phone dimensions, toggle light/dark canvas background, open local files, or pop out to full screen.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">4</span>
+              <div><strong>Isolated Live Sandbox</strong>Interact with sliders, charts, animations, and games in real time right inside Minnie.</div>
+            </div>
+          </div>
+        </figure>
+        
+<div class="manual-callout tip">
+  <div class="manual-callout-title">💡 Closed-Loop Verification in Agentic Mode</div>
+  When <strong>Agentic</strong> mode is active, Minnie doesn't even wait for you to click <strong>🔧 Fix</strong> — after writing or editing an HTML/WebGL file, Minnie automatically boots the live preview headless, checks DOM dimensions, GLSL shader logs, and console exceptions, and self-repairs bugs before presenting the finished app!
+</div>
+
+      </section>
+      <section class="manual-section" id="builtin-code-ide">
+        <h2>2. Built-In &lt;&gt; Code IDE Editor (Find &amp; Replace, Format &amp; Run) <a href="#builtin-code-ide" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Want to tweak a label, color, formula, or local file yourself? Click the <strong><code>&lt;&gt; Code</code></strong> tab to edit the source directly inside Minnie's built-in IDE without switching to an external editor:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Workspace Panel → &lt;&gt; Code IDE &amp; Find/Replace</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/04_code_editor_ide.light.webp" data-light="/manual/assets/04_code_editor_ide.light.webp" data-dark="/manual/assets/04_code_editor_ide.dark.webp" alt="Minnie Studio → Workspace Panel → &lt;&gt; Code IDE &amp; Find/Replace" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Syntax-highlighted editor with line numbers, instant Find &amp; Replace (Ctrl+F / Ctrl+H), regex matching, 1-click Format, Open Local File, and live Run.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Editor Toolbar</strong>Open any local .html/.js/.css file, Format indentation, trigger Find &amp; Replace, Copy/Download, or click Run to hot-reload Preview.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Ctrl+F / Ctrl+H Find &amp; Replace</strong>Supports case-sensitive and Regular Expression search with instant match counter and Replace / Replace All.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>1-Click Error-Line Jump</strong>Clicking &#x27;1 Error&#x27; in Preview or Console jumps straight to the exact offending line and column in the editor.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <section class="manual-section" id="runtime-console-analyzer">
+        <h2>3. Live Runtime Console Analyzer <a href="#runtime-console-analyzer" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Click the <strong><code>Console</code></strong> tab to inspect every <code>console.log</code>, warning, uncaught JavaScript stack trace, and WebGL2 shader compiler diagnostic emitted by your live app:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Workspace Panel → Console Runtime Analyzer</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/04_console_analyzer.light.webp" data-light="/manual/assets/04_console_analyzer.light.webp" data-dark="/manual/assets/04_console_analyzer.dark.webp" alt="Minnie Studio → Workspace Panel → Console Runtime Analyzer" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Every runtime exception includes its exact line number, call stack, filter pills, and a direct &#x27;🔧 Fix&#x27; trigger that sends the surgical stack context to Minnie.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Severity Filter Badges</strong>Filter live output by All, Errors, Warnings, or Info logs with live counters.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Captured Stack Trace &amp; Line Link</strong>Shows exact file:line:column coordinates so you or Minnie pinpoint the root cause immediately.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>Surgical Patch vs. Full Rewrite</strong>Clicking Fix instructs Minnie to patch only the broken function rather than regenerating hundreds of lines from scratch.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <nav class="chapter-pager" aria-label="Chapter Pagination">
+        <a href="/manual/03-parallel-multitasking.html" class="pager-card prev"><span class="pager-dir">← Previous • Chapter 03</span><span class="pager-title">0 MB Extra-VRAM Multitasking (Parallel Side Questions)</span></a>
+        <a href="/manual/05-3d-studio.html" class="pager-card next"><span class="pager-dir">Next • Chapter 05 →</span><span class="pager-title">Interactive 3D Studio Workbench &amp; .GLB / .OBJ Export</span></a>
+      </nav>
+    </main>
+    <aside class="manual-onpage-toc" aria-label="On This Page">
+      <div class="onpage-toc-title">On This Page</div>
+      <ul class="onpage-toc-list">
+          <li><a href="#live-preview-and-autofix">Live App Preview &amp; Self-Healing 1-Click 🔧 Fix</a></li>
+          <li><a href="#builtin-code-ide">Built-In &lt;&gt; Code IDE Editor (Find &amp; Replace, Format &amp; Run)</a></li>
+          <li><a href="#runtime-console-analyzer">Live Runtime Console Analyzer</a></li>
+      </ul>
+    </aside>
+  </div>
+  <!-- Instant Search Modal (Ctrl+K / ⌘K) -->
+  <div id="manual-search-modal" class="manual-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Search Minnie User Manual" onclick="closeManualSearch(event)">
+    <div class="manual-search-dialog" onclick="event.stopPropagation()">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="manual-search-input" placeholder="Search Minnie features (e.g. Model Hub, Fix, 3D GLB, WhatsApp, Swarm, Memory, MCP)..." autocomplete="off" />
+        <button type="button" class="kbd-pill" onclick="closeManualSearch()" style="cursor:pointer;">Esc</button>
+      </div>
+      <div id="manual-search-results" class="search-results-box"></div>
+    </div>
+  </div>
+
+  <!-- Full-Resolution 2x Retina Screenshot Lightbox -->
+  <div id="manual-lightbox" class="manual-lightbox hidden" role="dialog" aria-modal="true" aria-label="Zoomed UI Screenshot" onclick="closeManualLightbox(event)">
+    <div class="lightbox-toolbar" onclick="event.stopPropagation()">
+      <span class="lightbox-title" id="manual-lightbox-title">Minnie Studio UI</span>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <div class="ui-theme-pill">
+          <button type="button" class="active" data-set-ui-theme="light" onclick="setManualUiTheme('light')">☀️ Light UI</button>
+          <button type="button" data-set-ui-theme="dark" onclick="setManualUiTheme('dark')">🌙 Dark UI</button>
+        </div>
+        <button type="button" class="lightbox-close-btn" onclick="closeManualLightbox(event)">Close ✕</button>
+      </div>
+    </div>
+    <img id="manual-lightbox-img" src="" alt="Zoomed Minnie UI" onclick="event.stopPropagation()" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <div>&copy; 2026 Tino Bruno • Sovereign AI Lab • Brussels, Belgium (<a href="https://minniemoe.ai">minniemoe.ai</a> · <a href="https://tinobruno.eu" target="_blank" rel="noopener">tinobruno.eu</a>)</div>
+        <div><a href="/">Home</a> · <a href="/manual/">User Manual</a> · <a href="/#download">Download Minnie v2.10</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/manual/manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+[
+  {
+    "chapter": "Chapter 01 • First Launch & Model Hub",
+    "title": "Installation, First Launch & 1-Click Model Hub",
+    "url": "/manual/01-getting-started.html",
+    "keywords": "Windows 10/11 & macOS 15+ Auto Hardware Detection 6 Use-Case Presets Multi-GPU PCIe Topology Workspace Sandbox",
+    "snippet": "Minnie ships as a single self-contained native application for Windows and Apple Silicon Mac — no Python, no Node.js, no Docker, and zero monthly subscriptions. On first launch, Minnie autom",
+    "text": "Minnie ships as a single self-contained native application for Windows and Apple Silicon Mac — no Python, no Node.js, no Docker, and zero monthly subscriptions. On first launch, Minnie automatically detects your graphics card and memory, then recommends the best 1-click AI model pack for your exact computer."
+  },
+  {
+    "chapter": "Chapter 01 • First Launch & Model Hub",
+    "title": "1. Installing & Launching Minnie in 60 Seconds",
+    "url": "/manual/01-getting-started.html#install-and-launch",
+    "keywords": "install windows mac dmg setup smartscreen portable first launch",
+    "snippet": "Getting Minnie running on your personal computer requires zero command-line knowledge or developer tools: 1 Download for Your Computer: On Windows 10/11 (64-bit) , run Minnie-Setup-v2.1...",
+    "text": "Getting Minnie running on your personal computer requires zero command-line knowledge or developer tools: 1 Download for Your Computer: On Windows 10/11 (64-bit) , run Minnie-Setup-v2.10-win-x64.exe (or unzip the portable archive and double-click Minnie.exe ). On Apple Silicon Mac (M1–M6) , open Minnie-v2.10-macos-arm64.dmg and drag Minnie.app to Applications . 2 First-Launch OS Prompt: If Windows SmartScreen shows \"Windows protected your PC\" , click More info → Run anyway . On macOS, if prompted on first launch, open System Settings → Privacy & Security → Open Anyway . 3 Automatic Hardware Probe: Before showing a single menu, Minnie probes your GPU (NVIDIA CUDA, AMD Radeon HIP, Apple Metal, or CPU AVX-512/AVX2 + Intel iGPU), available VRAM, Unified/System RAM, and PCIe link speed."
+  },
+  {
+    "chapter": "Chapter 01 • First Launch & Model Hub",
+    "title": "2. Choosing What You Want to Do (1-Click Presets)",
+    "url": "/manual/01-getting-started.html#use-case-categories",
+    "keywords": "good for everything creative tasks coding business education science categories recommended model download",
+    "snippet": "You never have to guess quantization formats or parameter counts. Pick one of the six plain-language goal cards at the top of the Minnie Hub, and Minnie automatically matches your goal ...",
+    "text": "You never have to guess quantization formats or parameter counts. Pick one of the six plain-language goal cards at the top of the Minnie Hub, and Minnie automatically matches your goal to the fastest model that fits cleanly on your hardware: 💡 Everyday Tip — Creative Tasks Preset Selecting 🎨 Creative Tasks reveals an optional checkbox ( Include Image, Video & Voice Packs ) so Minnie can pre-download the native GPU image, cinema video, and speech synthesis packs alongside your main chat model in one unattended setup. Hardware & PCIe Pill: Shows your detected GPU, VRAM, System RAM, and live PCIe slot bandwidth in the top bar. System / Light / Dark Theme: Follows your OS daylight/night theme automatically or switches both Launcher and Chat UI in one click. 6 Goal-Oriented Presets: Choose Good for Everything, Creative Tasks, Coding & Software, Business & Office, Education, or Science. Best-Match Recommendation Strip: Explains in plain English why this model fits your memory tier and whether Multimodal Vision is included. 1-Click Download & Start: Resumable download straight to your local disk — Chat opens automatically as soon as weights finish loading. Auto-Start on Launch: Check 'Start automatically on launch' once set up to jump straight into Chat next time you open Minnie."
+  },
+  {
+    "chapter": "Chapter 01 • First Launch & Model Hub",
+    "title": "3. Pre-Bundling Image, Video & Voice Packs",
+    "url": "/manual/01-getting-started.html#creative-preset-bundle",
+    "keywords": "creative tasks bundle flux wan video f5 tts audio packs predownload",
+    "snippet": "When you click the 🎨 Creative Tasks card, Minnie selects a Vision-capable director model that coordinates seamlessly with native GPU diffusion and audio pipelines — and lets you bundle ...",
+    "text": "When you click the 🎨 Creative Tasks card, Minnie selects a Vision-capable director model that coordinates seamlessly with native GPU diffusion and audio pipelines — and lets you bundle the multimedia packs right away (or let Creative Studio auto-download them on demand later): Creative Tasks Active: Configures Minnie as a multimodal creative director with instant GPU memory handoff. Creative Packs Status Tag: Shows how many Image, Video, and Audio packs are already present in models/creative. Zero-OOM Memory Handoff: Even on an 8–16 GB GPU, Minnie automatically swaps LLM and Diffusion weights in milliseconds so neither runs out of VRAM."
+  },
+  {
+    "chapter": "Chapter 01 • First Launch & Model Hub",
+    "title": "4. Multi-GPU Selection & PCIe Topology Inspector",
+    "url": "/manual/01-getting-started.html#multi-gpu-topology",
+    "keywords": "multi gpu 2 gpus pcie gen4 gen5 nvlink tensor parallelism pipeline parallelism picker",
+    "snippet": "If your desktop or workstation has two graphics cards (or if you want to verify that your single GPU is seated in a full-speed ×16 slot rather than a throttled riser), click the PCIe / ...",
+    "text": "If your desktop or workstation has two graphics cards (or if you want to verify that your single GPU is seated in a full-speed ×16 slot rather than a throttled riser), click the PCIe / GPUs ▾ button in the top bar: 1 GPU vs. 2 GPUs Toggle: Pool VRAM across two cards (e.g. 16 GB + 12 GB = 28 GB) to run 70B–95B+ models locally. Electrical Slot Warnings: Alerts you immediately if a ×16 graphics card is plugged into a slower ×8 or ×4 motherboard slot. TP: Auto / TP: On / PP Only: Auto uses Tensor Parallelism over fast NVLink/PCIe P2P and falls back to Pipeline Parallelism on narrow links. Single-Card 'Only' Button: Click 'Only' next to any GPU to dedicate inference to one card while keeping your display GPU free."
+  },
+  {
+    "chapter": "Chapter 01 • First Launch & Model Hub",
+    "title": "5. Advanced Mode: Security Sandbox & Specific Model Catalog",
+    "url": "/manual/01-getting-started.html#advanced-mode-permissions",
+    "keywords": "advanced mode permissions safe mode workspace sandbox allow file write host exec hugging face catalog pipeline standby",
+    "snippet": "Click Advanced Mode — Specific Models, Optional Downloads & Agentic Permissions at the bottom of the Launcher to take granular control over runtime safety and browse every individual Hu...",
+    "text": "Click Advanced Mode — Specific Models, Optional Downloads & Agentic Permissions at the bottom of the Launcher to take granular control over runtime safety and browse every individual Hugging Face model pack: 🛡️ Privacy & Safety by Default By default, Minnie binds exclusively to 127.0.0.1 (your local computer only) with host shell execution turned OFF . Even when Workspace File Write is enabled, Minnie cannot touch files outside your chosen Workspace folder unless you explicitly approve a popup dialog. 5-Level Permission Rows: Independently toggle Read/Web Tools, Multi-Step Agentic Mode, Workspace File Write, Host OS Shell, and Headless Browser. Workspace Sandbox Folder: Confines file creation and edits strictly to one chosen folder; outside paths require explicit popup approval. Reset to Safe Mode: One click restores read-only chat defaults; high-risk Host OS Shell execution also auto-resets when you quit Minnie. ⚡ Pipeline Standby (0 VRAM): Boots Minnie as a zero-VRAM LAN worker ready to lend its GPU to another PC's Distributed Pipeline. Installed & Hugging Face Catalogs: Launch, reveal on disk, or download specific Qwen4, Mistral 5 Nano (NemoChonk), Nemotron, DeepSeek, FLUX, Wan, LTX, and F5-TTS packs."
+  },
+  {
+    "chapter": "Chapter 02 • Private Chat & Vision",
+    "title": "Private Chat, Multimodal Vision & Model Switcher",
+    "url": "/manual/02-chat-and-vision.html",
+    "keywords": "100% Offline Chat Multimodal Vision & OCR Chat vs. Agentic Switch Voice Dictation & Read-Aloud Saved Sessions Hybrid Model Switcher",
+    "snippet": "Ask questions, analyze private photos, receipts, diagrams, and contracts, dictate by voice, and organize all your conversations locally on your own disk — with instant tok/s telemetry and ze",
+    "text": "Ask questions, analyze private photos, receipts, diagrams, and contracts, dictate by voice, and organize all your conversations locally on your own disk — with instant tok/s telemetry and zero cloud data retention."
+  },
+  {
+    "chapter": "Chapter 02 • Private Chat & Vision",
+    "title": "1. Tour of the Main Chat & Multimodal Vision Studio",
+    "url": "/manual/02-chat-and-vision.html#workspace-layout",
+    "keywords": "chat overview sidebar saved sessions vision attach image pdf voice dictation tok/s mode switch",
+    "snippet": "Once your model loads, Minnie opens the main Studio workspace. Everything is arranged around a clean three-part layout: your Left Navigation & Saved Sessions Sidebar , the Center Conver...",
+    "text": "Once your model loads, Minnie opens the main Studio workspace. Everything is arranged around a clean three-part layout: your Left Navigation & Saved Sessions Sidebar , the Center Conversation Area , and an optional Right Studio Workbench that slides open whenever you preview apps, sculpt 3D models, generate media, or run agents. 1 Analyze Any Photo or Screenshot: Paste an image directly from your clipboard ( Ctrl+V / ⌘V ), drag a file onto the chat window, or click the Attach Image button in the prompt bar. 2 Choose Chat vs. Agentic Mode: Keep Chat selected in the top-right pill for fast Q&A, writing, translation, and photo analysis. Flip to Agentic whenever you want Minnie to search the web, create/edit workspace files, verify live HTML/3D apps, or run multi-agent workflows. 3 Hands-Free Voice & Read-Aloud: Click the Microphone button in the input bar to speak naturally, or click the Speaker (Read Aloud) icon under any assistant reply to have Minnie read responses back to you. Left Studio Navigation: One-click shortcuts to New Chat, Clear Chat, Creative Studio, Playlists, Agent Studio, Server, Swarm, Mobile App, and Settings. Saved Sessions Vault: Every conversation is saved locally on your drive so you can resume, pin, search, or distill past chats anytime. Active Model & Hardware Pill: Displays your loaded local GPU model (e.g. LOCAL Qwen4-35B-A3B Vision • NextN MTP) and opens the provider switcher. Chat vs. Agentic Mode Switch: Chat Mode answers directly in conversation; Agentic Mode unlocks multi-step workspace tools, live app building, and Agent Studio. Multimodal Image & Document Input: Drag-and-drop or click the image icon to analyze screenshots, invoices, charts, handwritten notes, and diagrams offline. Voice, Side Question & Telemetry: Dictate prompts by microphone, open a parallel Side Question, and inspect exact tok/s decode speed and TTFT latency on every reply."
+  },
+  {
+    "chapter": "Chapter 02 • Private Chat & Vision",
+    "title": "2. Switching Between Local GPU, LAN Peers & Hybrid Cloud APIs",
+    "url": "/manual/02-chat-and-vision.html#model-and-provider-switcher",
+    "keywords": "model selector dropdown local gpu vram ram ssd lan swarm peers hybrid cloud gemini claude openai",
+    "snippet": "Click the Model Pill in the top-left header at any time to inspect live memory headroom or route your next message to another engine — while keeping all your local files, 3D Studio, and...",
+    "text": "Click the Model Pill in the top-left header at any time to inspect live memory headroom or route your next message to another engine — while keeping all your local files, 3D Studio, and local tools intact: ⚙️ Under the Hood — Hybrid Local + Cloud Execution Even if you temporarily switch the reasoning provider to Gemini, Claude, or another PC on your LAN, Minnie executes every tool call ( read_file , edit_file , Live Preview sandbox, 3D Studio, and Creative Studio GPU diffusion) locally on your machine so your workspace files never need to be uploaded to a third-party coding sandbox. Local GPU Engine Card: Displays architecture, context length (65,536 ctx), Vision status, NextN MTP badge, and live free VRAM / RAM / SSD. LAN Swarm Peers (Local Network): If another PC or Mac on your Wi-Fi is running Minnie, click it here to run prompts on its GPU with zero setup. Optional Hybrid Cloud Wrappers: Connect your own Google Gemini (API Key or Ultra OAuth), Claude, or OpenAI account while still executing all file, 3D, and preview tools locally."
+  },
+  {
+    "chapter": "Chapter 03 • 0 MB Multitasking & Side Questions",
+    "title": "0 MB Extra-VRAM Multitasking (Parallel Side Questions)",
+    "url": "/manual/03-parallel-multitasking.html",
+    "keywords": "Parallel Side Question Drawer 0 MiB Extra GPU VRAM Host-RAM KV Time-Slicing Independent Stop Controls Zero HTTP 429 Errors",
+    "snippet": "Never stare at a spinner waiting for a long coding task or background assistant to finish. Minnie's bare-metal time-slice scheduler lets you ask instant parallel Side Questions and run backg",
+    "text": "Never stare at a spinner waiting for a long coding task or background assistant to finish. Minnie's bare-metal time-slice scheduler lets you ask instant parallel Side Questions and run background agents simultaneously on a single GPU — with 0 MB of extra GPU VRAM."
+  },
+  {
+    "chapter": "Chapter 03 • 0 MB Multitasking & Side Questions",
+    "title": "1. Asking a Parallel Side Question Mid-Generation",
+    "url": "/manual/03-parallel-multitasking.html#using-side-questions",
+    "keywords": "side question drawer parallel multitasking concurrent single gpu 0 mb extra vram stop",
+    "snippet": "Traditional local AI runners lock your GPU while generating a long answer — or force you to allocate double or triple the VRAM to hold multiple KV cache slots. In Minnie, you can open a...",
+    "text": "Traditional local AI runners lock your GPU while generating a long answer — or force you to allocate double or triple the VRAM to hold multiple KV cache slots. In Minnie, you can open a Side Question at any moment, even while Main Chat or two background Agents are actively working: 1 Open the Drawer: Click the Side Question icon inside the bottom chat input bar whenever a quick question pops into your head. 2 Type & Send Immediately: Press Enter . Minnie interleaves GPU slices between your Main Chat and Side Question automatically, streaming both answers smoothly. 3 Keep Your Main Thread Clean: Close the drawer when done — your main project conversation never gets derailed by off-topic detours. ⚙️ Under the Hood — How 0-MiB GPU Time-Slicing Works Instead of partitioning scarce GPU VRAM into multiple smaller KV caches, Moecher's TimeSliceScheduler gives 100% of the GPU KV arena to the active stream for a 48-token quantum, then DMA-streams inactive KV/SSM state deltas asynchronously to pinned Host RAM over PCIe Gen4/Gen5 in milliseconds. Result: Main Chat + Side Question + 2 background Agents share one 8–16 GB GPU with zero OOM crashes and zero HTTP 429 busy errors. Main Chat Continues Uninterrupted: Your main conversation keeps its full history, system prompt, and active agentic loop intact. Isolated Side Question Thread: Answers quick tangential questions without cluttering your primary chat's memory or context window. 0 MiB Extra-VRAM Time-Slicing: Shares the exact same GPU KV cache footprint by interleaving 48-token bursts via pinned System RAM. Independent Stop & Close Controls: Stop or clear a Side Question anytime without cancelling your foreground task."
+  },
+  {
+    "chapter": "Chapter 04 • Live Apps, Code IDE & 1-Click Fix",
+    "title": "Self-Healing Live Apps, <> Code IDE & Console (1-Click 🔧 Fix)",
+    "url": "/manual/04-live-apps-and-autofix.html",
+    "keywords": "Live HTML5 / WebGL2 Sandbox 1-Click 🔧 Fix Responsive Viewport Tester Built-In <> Code IDE Runtime Console Analyzer",
+    "snippet": "Describe a calculator, financial simulator, interactive chart, or 2D/WebGL2 game in plain language. Minnie runs it immediately inside a live sandbox, intercepts any runtime JavaScript or sha",
+    "text": "Describe a calculator, financial simulator, interactive chart, or 2D/WebGL2 game in plain language. Minnie runs it immediately inside a live sandbox, intercepts any runtime JavaScript or shader errors, and surgically patches bugs in one click."
+  },
+  {
+    "chapter": "Chapter 04 • Live Apps, Code IDE & 1-Click Fix",
+    "title": "1. Live App Preview & Self-Healing 1-Click 🔧 Fix",
+    "url": "/manual/04-live-apps-and-autofix.html#live-preview-and-autofix",
+    "keywords": "live preview html5 webgl2 app sandbox responsive viewport mobile tablet desktop 1 error fix button self healing",
+    "snippet": "Most AI chatbots dump raw code into chat and leave you to copy-paste it into files and debug blank screens yourself. Whenever Minnie generates an HTML, SVG, Canvas, or WebGL2 applicatio...",
+    "text": "Most AI chatbots dump raw code into chat and leave you to copy-paste it into files and debug blank screens yourself. Whenever Minnie generates an HTML, SVG, Canvas, or WebGL2 application, the Preview workbench opens automatically on the right and executes the live app immediately: 💡 Closed-Loop Verification in Agentic Mode When Agentic mode is active, Minnie doesn't even wait for you to click 🔧 Fix — after writing or editing an HTML/WebGL file, Minnie automatically boots the live preview headless, checks DOM dimensions, GLSL shader logs, and console exceptions, and self-repairs bugs before presenting the finished app! Workspace Studio Tab Strip: Switch effortlessly between Preview, <> Code, 3D Studio, Creative Studio, Playlists, Agents, Browser, Console, Server, Swarm, and Settings. Self-Healing Error & 🔧 Fix Bar: Appears automatically the instant an uncaught JS exception, broken DOM lookup, or WebGL shader error happens. Responsive Viewport Controls: Test your app at Desktop, Tablet, or Mobile phone dimensions, toggle light/dark canvas background, open local files, or pop out to full screen. Isolated Live Sandbox: Interact with sliders, charts, animations, and games in real time right inside Minnie."
+  },
+  {
+    "chapter": "Chapter 04 • Live Apps, Code IDE & 1-Click Fix",
+    "title": "2. Built-In <> Code IDE Editor (Find & Replace, Format & Run)",
+    "url": "/manual/04-live-apps-and-autofix.html#builtin-code-ide",
+    "keywords": "code editor ide find replace regex format open file save run jump to error line",
+    "snippet": "Want to tweak a label, color, formula, or local file yourself? Click the <> Code tab to edit the source directly inside Minnie's built-in IDE without switching to an external editor:",
+    "text": "Want to tweak a label, color, formula, or local file yourself? Click the <> Code tab to edit the source directly inside Minnie's built-in IDE without switching to an external editor: Editor Toolbar: Open any local .html/.js/.css file, Format indentation, trigger Find & Replace, Copy/Download, or click Run to hot-reload Preview. Ctrl+F / Ctrl+H Find & Replace: Supports case-sensitive and Regular Expression search with instant match counter and Replace / Replace All. 1-Click Error-Line Jump: Clicking '1 Error' in Preview or Console jumps straight to the exact offending line and column in the editor."
+  },
+  {
+    "chapter": "Chapter 04 • Live Apps, Code IDE & 1-Click Fix",
+    "title": "3. Live Runtime Console Analyzer",
+    "url": "/manual/04-live-apps-and-autofix.html#runtime-console-analyzer",
+    "keywords": "console analyzer stack trace uncaught typeerror webgl shader warning log fix error",
+    "snippet": "Click the Console tab to inspect every console.log , warning, uncaught JavaScript stack trace, and WebGL2 shader compiler diagnostic emitted by your live app:",
+    "text": "Click the Console tab to inspect every console.log , warning, uncaught JavaScript stack trace, and WebGL2 shader compiler diagnostic emitted by your live app: Severity Filter Badges: Filter live output by All, Errors, Warnings, or Info logs with live counters. Captured Stack Trace & Line Link: Shows exact file:line:column coordinates so you or Minnie pinpoint the root cause immediately. Surgical Patch vs. Full Rewrite: Clicking Fix instructs Minnie to patch only the broken function rather than regenerating hundreds of lines from scratch."
+  },
+  {
+    "chapter": "Chapter 05 • Interactive 3D Studio",
+    "title": "Interactive 3D Studio Workbench & .GLB / .OBJ Export",
+    "url": "/manual/05-3d-studio.html",
+    "keywords": "100% Offline Three.js Bundle Scene Outliner Tree Translate / Rotate / Scale Gizmos PBR Material & UV Inspector Direct .GLB & .OBJ Export",
+    "snippet": "Ask Minnie to model a piece of furniture, product prototype, architectural massing, or game prop — then orbit, transform parts, tune PBR materials, map photo textures, and export standard .G",
+    "text": "Ask Minnie to model a piece of furniture, product prototype, architectural massing, or game prop — then orbit, transform parts, tune PBR materials, map photo textures, and export standard .GLB or .OBJ files for Blender, Unity, Unreal, or 3D printing."
+  },
+  {
+    "chapter": "Chapter 05 • Interactive 3D Studio",
+    "title": "1. Navigating the 3D Viewport, Outliner & PBR Material Inspector",
+    "url": "/manual/05-3d-studio.html#sculpting-and-inspecting-3d",
+    "keywords": "3d studio threejs viewport orbit gizmo translate rotate scale wireframe vertex pbr roughness metalness emissive uv texture glb obj export",
+    "snippet": "Whenever Minnie generates Three.js 3D code — or whenever you open the 3D Studio tab directly — Minnie mounts the model inside an interactive hardware-accelerated WebGL2 studio bundled 1...",
+    "text": "Whenever Minnie generates Three.js 3D code — or whenever you open the 3D Studio tab directly — Minnie mounts the model inside an interactive hardware-accelerated WebGL2 studio bundled 100% offline inside the binary: 1 Generate by Prompt: Ask Minnie in Chat: \"Create a 3D brushed-aluminum desk lamp with an articulated arm and warm emissive LED diffuser.\" 2 Orbit, Zoom & Select Parts: Left-drag to orbit, scroll to zoom, right-drag to pan, and click any part on the canvas (or in the Scene Outliner ) to attach the XYZ transform gizmo. 3 Refine Materials & Export: Dial in Metalness/Roughness or apply a cropped photo texture in the right Inspector drawer, then click ⬇ GLB or ⬇ OBJ to save a production-ready 3D asset. 3D Transform & Gizmo Sub-Toolbar: Switch between Select, Move (Translate), Rotate, and Scale gizmos, toggle Wireframe / Grid / Vertex handles, or reset camera. Direct .GLB & .OBJ Asset Export: Export the entire assembly or selected mesh as a standard binary .GLB (with PBR materials) or .OBJ file in one click. Scene Outliner Hierarchy: Click any named sub-mesh (e.g. Rover_Chassis_Body, Photovoltaic_Top_Deck, Drive_Wheel_1) to isolate and edit it. PBR Material Sliders: Adjust Diffuse Color, Emissive glow, Roughness, Metalness, and Opacity live at 60 FPS. Photo Texture Cropper & UV Mapping: Load any local photo, crop a surface region, and tune UV repeat, offset, and rotation directly on the mesh."
+  },
+  {
+    "chapter": "Chapter 06 • Creative Studio (Image, Video & Voice)",
+    "title": "Native GPU Creative Studio (Image, Edit, Video, Voice, SFX & Storyboard)",
+    "url": "/manual/06-creative-studio.html",
+    "keywords": "FLUX.1 & Z-Image-Turbo Kontext Edit & Fill Inpaint Wan 2.1 & LTX-2.3 Video F5-TTS Voice Cloning Stable Audio SFX & ACE-Step Music AI Director Storyboards",
+    "snippet": "Generate crisp 1024×1024 studio images, edit & inpaint photos, render cinema video clips, clone voices with natural speech synthesis, compose full-length music tracks & sound effects, and di",
+    "text": "Generate crisp 1024×1024 studio images, edit & inpaint photos, render cinema video clips, clone voices with natural speech synthesis, compose full-length music tracks & sound effects, and direct multi-shot audiovisual storyboards — natively in C++ with zero ComfyUI or PyTorch bloat."
+  },
+  {
+    "chapter": "Chapter 06 • Creative Studio (Image, Video & Voice)",
+    "title": "1. Generating Artwork, Photos & Labeled Illustrations",
+    "url": "/manual/06-creative-studio.html#text-to-image-and-edit",
+    "keywords": "creative studio text to image flux schnell dev z-image-turbo inpaint kontext edit resolution seed gallery",
+    "snippet": "Click Creative Studio in the left sidebar (or simply ask Minnie directly in Chat: \"Paint an Art Nouveau glass conservatory at sunset\" ). Minnie's C++ diffusion engine runs directly on y...",
+    "text": "Click Creative Studio in the left sidebar (or simply ask Minnie directly in Chat: \"Paint an Art Nouveau glass conservatory at sunset\" ). Minnie's C++ diffusion engine runs directly on your NVIDIA, AMD Radeon, or Apple Silicon GPU: ⚙️ Automatic LLM ↔ Diffusion VRAM Swap on 8–16 GB GPUs Normally, keeping a 35B LLM loaded on a 16 GB GPU leaves too little VRAM for a 12B FLUX or 14B Wan Video model. Minnie solves this automatically: when you click Generate (or when Minnie invokes an image/video tool mid-chat), the engine parks LLM weights cleanly in System RAM, gives 100% of GPU VRAM to the diffusion/video pass, and restores the LLM with your exact conversation KV cache intact seconds later — zero OOM crashes. 7-Workflow Selector Bar: Switch between Image (T2I), Edit / Inpaint, Video (T2V/I2V), Speech (TTS), SFX (Audio), Music (Song), and AI Director Storyboard. Model, Resolution & Sampler Controls: Pick Z-Image-Turbo 6B (8GB+ fast) or FLUX.1-schnell / dev 12B, set aspect ratio up to 1024×1024+, steps, CFG guidance, and seed. High-Resolution Output Stage: Inspect generated artwork immediately, zoom to full resolution, or download lossless PNGs. 1-Click Cross-Modal Chaining: Click 'Send to Edit' to inpaint details with FLUX-Kontext/Fill, or 'Animate to Video' to turn the still frame into a 24fps video clip! Session Gallery Strip: Every image, video, speech clip, and song created during your session stays clickable in the bottom filmstrip."
+  },
+  {
+    "chapter": "Chapter 06 • Creative Studio (Image, Video & Voice)",
+    "title": "2. Cinema Video (T2V / I2V) & 1-Click Multimedia Weight Packs",
+    "url": "/manual/06-creative-studio.html#cinema-video-and-weight-packs",
+    "keywords": "video generation t2v i2v wan 2.1 1.3b 14b ltx 2.3 22b weight packs manager auto download",
+    "snippet": "Switch to Video (T2V/I2V) to synthesize smooth 24fps motion from a text prompt or animate any reference photo. Click Manage Weight Packs ▾ at the top of Creative Studio anytime to see w...",
+    "text": "Switch to Video (T2V/I2V) to synthesize smooth 24fps motion from a text prompt or animate any reference photo. Click Manage Weight Packs ▾ at the top of Creative Studio anytime to see which multimedia packs are installed on disk: Multimedia Weight Packs Drawer: Shows exact disk sizes and Ready/Download status across Fast Image, FLUX, Edit/Inpaint, 16GB Video, Cinema Pro Video, and Neural Audio. Auto-Download on Generate: You don't even have to pre-download manually — clicking Generate automatically fetches only the required pack with resumable progress. Conditioning Keyframe Upload: Drop any generated image or personal photo to guide native 36-channel Image-to-Video animation."
+  },
+  {
+    "chapter": "Chapter 06 • Creative Studio (Image, Video & Voice)",
+    "title": "3. Voice Cloning (TTS), Foley SFX, Full Songs & AI Director Storyboards",
+    "url": "/manual/06-creative-studio.html#speech-music-sfx-storyboard",
+    "keywords": "speech tts f5 voice cloning reference audio sfx stable audio music ace-step storyboard multi-shot mp4",
+    "snippet": "Creative Studio isn't limited to visuals — its native C++ audio and director pipelines turn Minnie into a complete desktop production suite: Speech ( F5-TTS ): Synthesize natural narrat...",
+    "text": "Creative Studio isn't limited to visuals — its native C++ audio and director pipelines turn Minnie into a complete desktop production suite: Speech ( F5-TTS ): Synthesize natural narration or upload a short 5–10 second .wav / .mp3 voice clip for zero-shot local voice cloning. SFX ( Stable Audio Open ): Generate crisp stereo Foley and ambient sound effects (rain on glass, sci-fi thruster, footsteps, café ambience). Music ( ACE-Step 3.5B ): Compose complete multi-minute instrumental or vocal music tracks from genre and lyric prompts. Storyboard ( AI Director ): Describe a concept in one paragraph — Minnie plans a multi-shot script, generates consistent keyframes, animates each video shot, synthesizes synchronized voiceover + background music, and muxes a finished .MP4 film! Storyboard Tab: Orchestrates multi-shot video, voiceover narration, and musical score from a single high-level creative brief. Editable Shot Plan: Preview and tweak individual shot descriptions before rendering full motion and audio. Zero External FFmpeg Required: Minnie includes an embedded C++ media muxer that packages synchronized video and audio straight to disk."
+  },
+  {
+    "chapter": "Chapter 07 • Playlists & Media Dock",
+    "title": "Local YouTube Playlists & Persistent Sidebar Player",
+    "url": "/manual/07-playlists-and-media.html",
+    "keywords": "Local JSON Playlists Natural-Language Chat DJ Persistent Sidebar Dock Mini Video Stage / PiP 1-Click Favourites",
+    "snippet": "Curate distraction-free local playlists, ask Minnie in natural language to play music or ambient focus tracks while you work, and control playback from the persistent sidebar transport dock ",
+    "text": "Curate distraction-free local playlists, ask Minnie in natural language to play music or ambient focus tracks while you work, and control playback from the persistent sidebar transport dock without ever leaving your workspace."
+  },
+  {
+    "chapter": "Chapter 07 • Playlists & Media Dock",
+    "title": "1. Managing Playlists & the Persistent Now-Playing Transport Dock",
+    "url": "/manual/07-playlists-and-media.html#playlists-studio-and-dock",
+    "keywords": "playlists youtube music favourites shuffle transport dock mini video pip natural language play",
+    "snippet": "Whether you want lo-fi coding beats, classical piano, or technical conference talks playing softly in the corner while Minnie builds code or researches documents, click Playlists in the...",
+    "text": "Whether you want lo-fi coding beats, classical piano, or technical conference talks playing softly in the corner while Minnie builds code or researches documents, click Playlists in the left sidebar — or simply tell Minnie in Chat: \"Play my Deep Focus Coding playlist\" or \"Put on some warm Italian jazz and add it to Favourites.\" Persistent Sidebar Now-Playing Dock: Stays visible across Chat, Code, 3D Studio, and Agent tabs so you can pause, skip, shuffle, or heart tracks anytime. Mini Video Stage & Pop-Out PiP: Toggle an inline mini video player right inside the sidebar or pop the stream out into a floating window. Favourites & Custom Playlists: Create unlimited local playlists stored cleanly in playlists.json on your computer — zero account sign-in needed. Fuzzy Voice & Chat Control: Minnie matches natural requests ('play my focus list', 'play favourites') directly to your saved collections."
+  },
+  {
+    "chapter": "Chapter 08 • Logged-In Browser Assistant",
+    "title": "Authenticated 🌐 Browser Assistant & Live Canvas Takeover",
+    "url": "/manual/08-browser-assistant.html",
+    "keywords": "Zero OAuth / API Keys Needed ✋ Take Control Live Canvas OS-Encrypted Cookie Profile CAPTCHA & SSO Friendly Mandatory Human Approval",
+    "snippet": "Cloud AI agents hit a wall the moment a task lives behind your real-world login, SSO, or 2FA. Minnie's built-in C++ Browser tab lets you sign into your everyday websites once inside an OS-en",
+    "text": "Cloud AI agents hit a wall the moment a task lives behind your real-world login, SSO, or 2FA. Minnie's built-in C++ Browser tab lets you sign into your everyday websites once inside an OS-encrypted local profile — while keeping every outbound action strictly gated by your approval."
+  },
+  {
+    "chapter": "Chapter 08 • Logged-In Browser Assistant",
+    "title": "1. Signing In Once With ✋ Take Control (Zero API Keys)",
+    "url": "/manual/08-browser-assistant.html#live-browser-takeover",
+    "keywords": "browser tab authenticated login take control sso 2fa teams whatsapp linkedin gmail cookie encrypted approval",
+    "snippet": "Setting up developer OAuth apps or paying for enterprise API tiers just to summarize your own webmail, utility portal, or team dashboard is history. Open the 🌐 Browser tab in Minnie's S...",
+    "text": "Setting up developer OAuth apps or paying for enterprise API tiers just to summarize your own webmail, utility portal, or team dashboard is history. Open the 🌐 Browser tab in Minnie's Studio panel: 1 Open 🌐 Browser & Navigate: Enter the website address and click Go (or ask Minnie in Agentic mode to open the site). 2 Click ✋ Take Control to Sign In: Complete your normal login, passkey, or 2FA prompt directly on the canvas. Because it runs on your own residential IP and real browser engine, standard logins work smoothly. 3 Hand Back to Minnie: Toggle Take Control off and ask Minnie to summarize unread threads, extract monthly invoices into a spreadsheet, or draft replies into your Approval Queue. 🛡️ Human-in-the-Loop Verification & CAPTCHA Respect Minnie never attempts to bypass anti-bot challenges or submit external posts behind your back. If a website requests human verification, Minnie pauses politely and notifies you (on screen and optionally on your phone) so you can review and complete it yourself in Take Control mode. Browser Navigation & URL Bar: Navigate to any web app (Gmail, Microsoft Teams, utility portals, LinkedIn, Reddit, Jira, internal intranets). ✋ Take Control Interactive Mode: Click to forward your mouse clicks, scrolling, and keyboard typing directly into the live canvas to sign in or pass 2FA. OS-Encrypted Local Session: Your session cookies stay encrypted on your own PC via OS DPAPI / Keychain — credentials are never typed into prompts. Read-Safe Extraction + Approval Gate: Minnie can read tables, bills, and threads autonomously, while any outbound message or post is held in your Human Approval Queue."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "Agent Studio: Visual Workflows, Memory, Approval Queue & Phone Gateway",
+    "url": "/manual/09-agent-studio.html",
+    "keywords": "1-Click Chat → Agent Visual DAG Graph Builder Cron & Interval Scheduler Community Hub & PII Scrubber Outbound Approval Queue Two-Tier Local Memory WhatsApp & Telegram Gateway",
+    "snippet": "Turn any solved chat into a reusable 1-click assistant, wire visual multi-agent pipelines, schedule recurring morning briefings, review every outbound draft in one safety queue, search two-t",
+    "text": "Turn any solved chat into a reusable 1-click assistant, wire visual multi-agent pipelines, schedule recurring morning briefings, review every outbound draft in one safety queue, search two-tier local memory, and control Minnie from WhatsApp or Telegram."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "1. My Agents Gallery & 1-Click ✨ Chat → Agent Distillation",
+    "url": "/manual/09-agent-studio.html#my-agents-and-distillation",
+    "keywords": "agent studio my agents gallery worker self-loop orchestrator chat to agent distill skill.md import export",
+    "snippet": "Switch the top-right pill to Agentic and click Agent Studio in the left sidebar. You don't need to know prompt engineering or Python frameworks to build reliable agents:",
+    "text": "Switch the top-right pill to Agentic and click Agent Studio in the left sidebar. You don't need to know prompt engineering or Python frameworks to build reliable agents: 7 Agent Studio Sub-Tabs: Move between My Agents, Multi-Agent Graph, Scheduler, Public Hub, Outbound Approval, Memory, and Mobile Gateway. ✨ Chat → Agent Distillation: Analyzes a multi-turn conversation, strips out dead ends and typos, and extracts a clean reusable Master Prompt + tool list! SKILL.md Import & Export: Import or export portable markdown skill definitions compatible across modern agent ecosystems. Role Badges (Worker / Self-Loop / Orchestrator): Run any agent immediately in headless background mode or stream its live work inside Chat."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "2. Defining Agent Contracts, Self-Refining Loops & Allowed Tools",
+    "url": "/manual/09-agent-studio.html#agent-designer-contracts",
+    "keywords": "define agent node designer input output contract self-iterating loop master prompt allowed tools",
+    "snippet": "Click New Agent (or edit any existing agent) to open the Agent Designer modal, where you can configure typed input/output ports, automatic self-checking loops, and least-privilege tool ...",
+    "text": "Click New Agent (or edit any existing agent) to open the Agent Designer modal, where you can configure typed input/output ports, automatic self-checking loops, and least-privilege tool access: Input & Output Port Contracts: Define named inputs (e.g. app_spec) and outputs (e.g. verified_html) so agents snap together cleanly in visual graphs. Self-Iterating Feedback Loop: Lets an agent critique and refine its own work automatically until its stop condition passes. Least-Privilege Tool Checkboxes: Grant only the specific tools an agent needs (e.g. web_search + read_file without write_file)."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "3. Visual Multi-Agent DAG Graph & Global State Blackboard",
+    "url": "/manual/09-agent-studio.html#visual-multi-agent-graph",
+    "keywords": "visual multi-agent app graph dag nodes wires orchestrator blackboard execution trace",
+    "snippet": "For bigger workflows, open the App Graph sub-tab to chain specialized agents together visually — for example, a Web & Paper Scout feeding a 3× Self-Healing Chart Builder feeding an Edit...",
+    "text": "For bigger workflows, open the App Graph sub-tab to chain specialized agents together visually — for example, a Web & Paper Scout feeding a 3× Self-Healing Chart Builder feeding an Editorial Briefing Orchestrator : Interactive Node & Wire Canvas: Connect START entry nodes, self-looping workers, and orchestrators by dragging between IN and OUT ports. Selected Node Inspector & Global Blackboard: Inspect each node's template variables ({{input}}, {{state.findings}}) and live shared blackboard keys. Live Multi-Agent Execution Trace: Follow every node transition, tool call, and timing milestone in real time."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "4. Cron Scheduler & Public Community Hub (With PII Scrubber)",
+    "url": "/manual/09-agent-studio.html#scheduler-and-community-hub",
+    "keywords": "scheduler cron recurring interval una tantum morning briefing public community hub pii secret scrubber",
+    "snippet": "Because local tokens cost €0.00 forever , you can run helpful background assistants 24/7 without worrying about runaway API bills: Scheduler Sub-Tab: Trigger any prompt, Agent, or Multi...",
+    "text": "Because local tokens cost €0.00 forever , you can run helpful background assistants 24/7 without worrying about runaway API bills: Scheduler Sub-Tab: Trigger any prompt, Agent, or Multi-Agent App once at a specific date/time, on a simple interval (every 4 hours), or on a standard 5-field Cron expression (e.g. 30 8 * * 1-5 for 08:30 every weekday morning). Public Hub Sub-Tab: Discover and 1-click import community Agents & Multi-Agent Apps — or share your own creations safely through Minnie's built-in PII & Secret Scrubber , which automatically strips API keys, local file paths, emails, and personal identifiers before export. Cron, Interval & One-Shot Schedules: Run agents automatically in the background whenever Minnie is open in your system tray. Run History & 1-Click Session Jump: Inspect duration, completion status, and open any past scheduled run as a full chat session."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "5. Browsing & Importing From the Public Agent Hub",
+    "url": "/manual/09-agent-studio.html#public-hub-gallery",
+    "keywords": "public hub community catalog import verified agents apps",
+    "snippet": "Open the Public Hub sub-tab to browse ready-made agents for contract review, 3D parametric design, codebase mapping, and everyday family planning:",
+    "text": "Open the Public Hub sub-tab to browse ready-made agents for contract review, 3D parametric design, codebase mapping, and everyday family planning: Synced Community Registry: Search and filter verified single-node Agents and multi-node DAG Applications. Transparent Local Import: Imported agents live as plain JSON/SKILL.md files in your local agents/ folder with no hidden remote execution."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "6. Outbound Human Approval & Batch Commit Queue",
+    "url": "/manual/09-agent-studio.html#outbound-human-approval-queue",
+    "keywords": "outbound approval queue human in the loop linkedin gmail slack edit preview batch approve reject",
+    "snippet": "Autonomous agents should save you time without ever risking an embarrassing email or unintended social post. Whenever an agent drafts an external message, email, issue comment, or post,...",
+    "text": "Autonomous agents should save you time without ever risking an embarrassing email or unintended social post. Whenever an agent drafts an external message, email, issue comment, or post, it lands in the Approval Queue : Connected Accounts Strip: Shows which external connectors or authenticated browser targets are configured. Inline Draft Preview & Editor: Read the exact recipient, subject, word count, and body — and tweak wording right inside the queue card before sending. Explicit Approve / Reject Controls: Nothing leaves your computer until you click Commit / Approve."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "7. Two-Tier Local Memory (Episodic Search + Distilled Facts)",
+    "url": "/manual/09-agent-studio.html#two-tier-local-memory",
+    "keywords": "two-tier memory episodic bm25 search saved chats semantic global memory facts pin distill",
+    "snippet": "Minnie remembers your ongoing projects across weeks and months while keeping every byte 100% on your own drive through a Two-Tier Local Memory architecture:",
+    "text": "Minnie remembers your ongoing projects across weeks and months while keeping every byte 100% on your own drive through a Two-Tier Local Memory architecture: Tier 1 — Episodic Saved-Chat Search: Instant full-text BM25 recall across all saved sessions with highlighted context snippets and 1-click session jump. 1-Click & Idle Auto-Distillation: Automatically extracts durable facts from new chats during GPU idle moments. Tier 2 — Transparent Global Memory Facts: Organized into User & Hardware, Active Projects, Preferences, and Lessons — uncheck, edit, pin, or delete any fact in plain text."
+  },
+  {
+    "chapter": "Chapter 09 • Agent Studio, Memory & WhatsApp",
+    "title": "8. Two-Way Phone Control (WhatsApp Web & Telegram Gateway)",
+    "url": "/manual/09-agent-studio.html#mobile-messaging-gateway",
+    "keywords": "mobile gateway whatsapp web message yourself qr code telegram bot notifications remote /run",
+    "snippet": "Step away from your desk while staying connected to your personal home AI. Open the Mobile Gateway sub-tab to pair WhatsApp Web (zero API keys — uses your own encrypted \"Message yoursel...",
+    "text": "Step away from your desk while staying connected to your personal home AI. Open the Mobile Gateway sub-tab to pair WhatsApp Web (zero API keys — uses your own encrypted \"Message yourself\" chat!) or a private Telegram Bot : Zero-API-Key WhatsApp Pairing: Pair your own WhatsApp 'Message yourself' thread via local QR code inside Minnie's encrypted browser profile. DPAPI-Encrypted Telegram Bot: Optional Telegram Bot token encrypted with OS credentials and locked strictly to your personal numeric Chat ID. Event Notification Checkboxes: Get notified on your phone when a scheduled agent completes, queues an approval draft, or needs browser login help."
+  },
+  {
+    "chapter": "Chapter 10 • LAN Swarm, Pipeline & Phone App",
+    "title": "LAN Swarm, Multi-PC Pipeline Parallelism & Phone Companion",
+    "url": "/manual/10-swarm-and-mobile.html",
+    "keywords": "Zero-Config UDP LAN Discovery 1-Click Remote Prompt Routing Multi-PC Distributed Pipeline Cross-Vendor (CUDA + Radeon + Metal) Minnie for Android QR Companion",
+    "snippet": "Own a desktop PC and a laptop or Mac on the same Wi-Fi — or want to use your desktop's GPU privately from an Android phone on the couch? Minnie discovers LAN peers automatically, routes prom",
+    "text": "Own a desktop PC and a laptop or Mac on the same Wi-Fi — or want to use your desktop's GPU privately from an Android phone on the couch? Minnie discovers LAN peers automatically, routes prompts across machines, and can even pool multiple PCs' VRAM together to run giant 95B–552B models."
+  },
+  {
+    "chapter": "Chapter 10 • LAN Swarm, Pipeline & Phone App",
+    "title": "1. Zero-Config LAN Swarm Discovery & Remote Agent Routing",
+    "url": "/manual/10-swarm-and-mobile.html#lan-swarm-and-routing",
+    "keywords": "lan swarm discovery peers route chat remote agents cross vendor cuda amd radeon apple metal",
+    "snippet": "Open the Swarm tab on any computer running Minnie on your home or office network. Nodes discover each other automatically over local UDP broadcast — even across completely different har...",
+    "text": "Open the Swarm tab on any computer running Minnie on your home or office network. Nodes discover each other automatically over local UDP broadcast — even across completely different hardware architectures (e.g. a Windows NVIDIA RTX desktop, an AMD Radeon workstation, and an Apple Silicon MacBook): This Node Identity & Config: Customize your node's friendly name and choose whether LAN peers may route prompts, trigger agents, or send pipeline invitations. Active Distributed Pipeline Topology: Shows live Master + Worker rank layer splits (e.g. Layers 0–31 on RTX 5060 Ti + Layers 32–63 on Radeon RX 9070 XT = 32 GB pooled VRAM). Discovered LAN Peers: Click 'Route Chat Here' on any peer to chat directly on its GPU from your current screen, or launch any of its published Remote Agents."
+  },
+  {
+    "chapter": "Chapter 10 • LAN Swarm, Pipeline & Phone App",
+    "title": "2. Pooling VRAM Across Multiple PCs (Distributed Pipeline Parallelism)",
+    "url": "/manual/10-swarm-and-mobile.html#distributed-pipeline-composer",
+    "keywords": "distributed pipeline parallelism composer pool vram split layers master worker consent 0-vram standby",
+    "snippet": "Want to run a flagship 95B, 125B, or 552B model that doesn't fit on a single 16 GB graphics card? Click Form Distributed Pipeline in the Swarm tab to link 2 or more PCs into a single co...",
+    "text": "Want to run a flagship 95B, 125B, or 552B model that doesn't fit on a single 16 GB graphics card? Click Form Distributed Pipeline in the Swarm tab to link 2 or more PCs into a single cooperative inference ring: Master Model Selector: Pick any installed model manifest — Worker PCs don't even need a pre-copied copy on disk; shards stream automatically on formation! Proportional VRAM Layer Split: Automatically balances transformer layers across Master and Worker GPUs (and supports 0-VRAM Pipeline Standby workers). Explicit Worker Consent: Every invited Worker PC displays a clear consent dialog before joining a pipeline session."
+  },
+  {
+    "chapter": "Chapter 10 • LAN Swarm, Pipeline & Phone App",
+    "title": "3. Minnie for Android — QR Code Installer & LAN Phone Pairing",
+    "url": "/manual/10-swarm-and-mobile.html#android-phone-companion",
+    "keywords": "android app minnie.apk qr code scan lan companion phone tablet pairing 6-digit code revoke",
+    "snippet": "Click Android App in the left sidebar to open the LAN GPU Companion modal. Your phone or tablet on the same Wi-Fi can install Minnie.apk directly from your PC (zero Play Store or cloud ...",
+    "text": "Click Android App in the left sidebar to open the LAN GPU Companion modal. Your phone or tablet on the same Wi-Fi can install Minnie.apk directly from your PC (zero Play Store or cloud account required) and pair securely via a 6-digit verification code: Live Pending Pairing Approval: Displays the requesting phone's name and 6-digit verification code with Allow, Once, and Deny buttons. Offline Local QR & Direct APK Serve: Serves Minnie.apk directly from your desktop over local Wi-Fi — zero external servers. Paired Devices Vault: Revoke access for any previously paired phone or tablet in one click."
+  },
+  {
+    "chapter": "Chapter 11 • Server, KV Cache & MoE Experts",
+    "title": "Server Monitor, KV Cache & MoE Expert Specialization",
+    "url": "/manual/11-server-and-experts.html",
+    "keywords": "Live Time-Slice Queue Monitor Per-Slot Stop Controls Pinned System KV Cache Exact GPU VRAM Breakdown 3-Tier MoE Expert Reshuffling",
+    "snippet": "Peek straight inside the bare-metal C++17 Moecher engine: monitor live time-sliced GPU streams, inspect pinned system KV cache reuse, view byte-exact GPU VRAM breakdowns, and reshuffle Mixtu",
+    "text": "Peek straight inside the bare-metal C++17 Moecher engine: monitor live time-sliced GPU streams, inspect pinned system KV cache reuse, view byte-exact GPU VRAM breakdowns, and reshuffle Mixture-of-Experts weights across VRAM, RAM, and NVMe SSD to match your personal workload."
+  },
+  {
+    "chapter": "Chapter 11 • Server, KV Cache & MoE Experts",
+    "title": "1. Live Server Status, Time-Slice Slots & PCIe Topology",
+    "url": "/manual/11-server-and-experts.html#server-queues-and-slots",
+    "keywords": "server status queues time slicing active slots stop request pcie topology parallel mode",
+    "snippet": "Click Server in the left sidebar to inspect real-time engine activity. Whenever you run Main Chat alongside a Side Question or background Agent, you can watch every active slot, token r...",
+    "text": "Click Server in the left sidebar to inspect real-time engine activity. Whenever you run Main Chat alongside a Side Question or background Agent, you can watch every active slot, token rate, and Host-RAM swap byte live: Live Engine State & Throughput: Displays IDLE, PREFILLING, DECODING, or TIME-SLICING (2x) along with aggregate tok/s and Host-RAM swap size. GPU & PCIe Hardware Card: Confirms negotiated PCIe generation/lanes, driver model (WDDM/TCC), and Multi-GPU TP/PP mode. Active & Queued Request Slots: Inspect progress for Main Chat, Side Question, and scheduled Agents — and stop any individual stream cleanly."
+  },
+  {
+    "chapter": "Chapter 11 • Server, KV Cache & MoE Experts",
+    "title": "2. KV Cache Reuse & Pinned System Prefix",
+    "url": "/manual/11-server-and-experts.html#kv-cache-and-context",
+    "keywords": "kv cache context window pinned system prefix reused conversation delta reset kv",
+    "snippet": "Switch to the KV Cache & Context sub-tab to see why multi-turn replies in Minnie start in under 100 milliseconds: Minnie pins your system prompt and tool schemas permanently in a snapsh...",
+    "text": "Switch to the KV Cache & Context sub-tab to see why multi-turn replies in Minnie start in under 100 milliseconds: Minnie pins your system prompt and tool schemas permanently in a snapshot and reuses your conversation prefix across turns instead of re-evaluating the whole chat: Architecture & Cache Hit Badge: Displays hybrid cache topology (e.g. GDN + QSA BF16, Mamba-2 + GQA, or 1M MLA) and prefix reuse percentage. 3-Segment Token Bar: Separates Pinned System Tokens, Reused Prefix Tokens, and New Turn Tokens. 1-Click KV Cache Reset: Flush cached KV and recurrent SSM states cleanly without restarting the model."
+  },
+  {
+    "chapter": "Chapter 11 • Server, KV Cache & MoE Experts",
+    "title": "3. GPU VRAM Breakdown & 3-Tier MoE Expert Specialization",
+    "url": "/manual/11-server-and-experts.html#moe-expert-specialization",
+    "keywords": "expert specialization moe vram footprint breakdown tier 1a static lru pinned ram ssd frequency reshuffle",
+    "snippet": "When running a Mixture-of-Experts model (such as Qwen4-35B-A3B , Mistral 5 Nano / NemoChonk 95B , Qwen 3.8 Flash-Next 125B , or DeepSeek V4.1 552B ), open Expert Specialization to see e...",
+    "text": "When running a Mixture-of-Experts model (such as Qwen4-35B-A3B , Mistral 5 Nano / NemoChonk 95B , Qwen 3.8 Flash-Next 125B , or DeepSeek V4.1 552B ), open Expert Specialization to see exactly where every megabyte of VRAM goes — and optimize expert placement for your favorite tasks: Complete GPU VRAM Footprint Bar: Accounts for every byte on your GPU: Routed MoE, Resident Attention/LM-Head, Prefill Workspace, Context KV, and OS. 3-Tier Residency (VRAM / RAM / SSD): Shows how experts are distributed across Tier-1A Static VRAM, Tier-1B LRU VRAM, Tier-2 Pinned RAM, and Tier-3 NVMe SSD. 1-Click 3-Tier Expert Reshuffling: Promotes the specific experts your coding, language, or math workload activates most often directly into fast static GPU VRAM! Live Top-Activated Experts Histogram: Filter and export per-layer expert hit rates categorized by specialization."
+  },
+  {
+    "chapter": "Chapter 12 • Settings, Search & MCP Tools",
+    "title": "Settings, Web Search Providers, ZDB, MTP & MCP Tool Servers",
+    "url": "/manual/12-settings-and-mcp.html",
+    "keywords": "System / Light / Dark Theme NextN MTP Speculative Decoding Zero Decode Bypass (ZDB) SearXNG / Tavily / Brave / Google 1-Click MCP Registry",
+    "snippet": "Customize Minnie's theme, sampling parameters, Multi-Token Prediction (MTP) speculative speedup, sub-100ms Zero Decode Bypass (ZDB) decisions, privacy-first Web Search engines, Hybrid Cloud ",
+    "text": "Customize Minnie's theme, sampling parameters, Multi-Token Prediction (MTP) speculative speedup, sub-100ms Zero Decode Bypass (ZDB) decisions, privacy-first Web Search engines, Hybrid Cloud keys, and 1-click Model Context Protocol (MCP) tool servers."
+  },
+  {
+    "chapter": "Chapter 12 • Settings, Search & MCP Tools",
+    "title": "1. General Appearance, Hybrid Cloud, Speculative MTP & ZDB",
+    "url": "/manual/12-settings-and-mcp.html#general-and-inference-settings",
+    "keywords": "settings general theme light dark temperature top-p thinking speculative decoding mtp zero decode bypass zdb gemini cli oauth",
+    "snippet": "Open Settings → General & Inference to tailor Minnie's visual appearance, reasoning depth, and bare-metal acceleration features:",
+    "text": "Open Settings → General & Inference to tailor Minnie's visual appearance, reasoning depth, and bare-metal acceleration features: Theme & Appearance: Switch instantly between System, crisp Brussels Light, and Studio Dark mode. Hybrid Cloud APIs & OAuth: Optionally connect Gemini (API key or sandboxed CLI OAuth), Claude, or OpenAI-compatible endpoints. Inference, Thinking & MTP Speculative Decoding: Toggle Chain-of-Thought <think> reasoning and Multi-Token Prediction (drafting 2–3 tokens per forward pass for up to 1.8× faster decode). Zero Decode Bypass (ZDB): Enables sub-100ms System-1 classification and yes/no/choice decisions using 0 generated tokens (also exposed at POST /v1/decide)."
+  },
+  {
+    "chapter": "Chapter 12 • Settings, Search & MCP Tools",
+    "title": "2. Agentic Tool Guardrails, Universal Web Search & Connected MCP Servers",
+    "url": "/manual/12-settings-and-mcp.html#agentic-guardrails-and-web-search",
+    "keywords": "settings agentic tools guardrails timeouts searxng tavily brave serper google web search mcp servers",
+    "snippet": "Switch to Settings → Agentic & Tools to enable or disable individual built-in tools, pick your preferred web search backend, and manage connected Model Context Protocol (`MCP`) servers:",
+    "text": "Switch to Settings → Agentic & Tools to enable or disable individual built-in tools, pick your preferred web search backend, and manage connected Model Context Protocol (`MCP`) servers: Universal Web Search Dispatcher: Works out of the box with zero API keys via SearXNG / Direct Google fallback, or plugs into Tavily, Brave Search, Serper, and Google CSE. Granular Tool & Timeout Controls: Enable/disable individual web, creative, filesystem, and preview tools and set command execution timeouts. Connected MCP Servers Card: View active stdio and Streamable-HTTP MCP servers (e.g. SQLite, Git, Home Assistant) and their exposed tool counts."
+  },
+  {
+    "chapter": "Chapter 12 • Settings, Search & MCP Tools",
+    "title": "3. Adding New Tools in 1 Click With the Live MCP Registry",
+    "url": "/manual/12-settings-and-mcp.html#mcp-server-registry",
+    "keywords": "configure mcp server modal search registry json manifest stdio streamable http sqlite git home assistant",
+    "snippet": "Minnie is a native C++ MCP Client & Host . Click + Search Registry or + Add MCP Server to connect hundreds of standard ecosystem tools (databases, smart-home hubs, Git, local notes vaul...",
+    "text": "Minnie is a native C++ MCP Client & Host . Click + Search Registry or + Add MCP Server to connect hundreds of standard ecosystem tools (databases, smart-home hubs, Git, local notes vaults) without writing glue scripts: 3 Setup Modes: Search Registry in 1 click, fill a simple Form View preset, or paste a raw JSON mcpServers manifest. Isolated Runtime Provisioning: Following Minnie's zero-bloat rule, any local MCP runtime helpers stay isolated inside .moecher_runtime/ without polluting your OS PATH. Drop-In OpenAI API at :8001/v1: External apps like Cursor, Continue, or your own scripts can also connect to Minnie at http://127.0.0.1:8001/v1!"
+  }
+]

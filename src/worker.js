@@ -57,12 +57,16 @@ async function fetchGitHubReleaseCounts() {
       },
       cf: { cacheTtl: 60, cacheEverything: true },
     });
-    if (!res.ok) return { ok: false, hasReleases: false, total: 0, windows: 0, mac: 0 };
+    if (!res.ok) {
+      return { ok: false, hasReleases: false, hasWin: false, hasMac: false, total: 0, windows: 0, mac: 0 };
+    }
     const releases = await res.json();
     let total = 0;
     let windows = 0;
     let mac = 0;
     let hasAssets = false;
+    let hasWin = false;
+    let hasMac = false;
     if (Array.isArray(releases)) {
       for (const rel of releases) {
         if (rel.draft) continue;
@@ -73,16 +77,18 @@ async function fetchGitHubReleaseCounts() {
           const n = Number(asset.download_count || 0);
           total += n;
           if (name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip')) {
+            hasWin = true;
             windows += n;
           } else if (name.includes('mac') || name.endsWith('.dmg')) {
+            hasMac = true;
             mac += n;
           }
         }
       }
     }
-    return { ok: true, hasReleases: hasAssets, total, windows, mac };
+    return { ok: true, hasReleases: hasAssets, hasWin, hasMac, total, windows, mac };
   } catch (_) {
-    return { ok: false, hasReleases: false, total: 0, windows: 0, mac: 0 };
+    return { ok: false, hasReleases: false, hasWin: false, hasMac: false, total: 0, windows: 0, mac: 0 };
   }
 }
 
@@ -92,19 +98,22 @@ export default {
     const path = url.pathname;
     const method = request.method.toUpperCase();
 
-    // 1. GET /download/windows | /download/mac
-    if (method === 'GET' && (path === '/download/windows' || path === '/download/mac')) {
+    // 1. GET/HEAD /download/windows | /download/mac
+    if ((method === 'GET' || method === 'HEAD') && (path === '/download/windows' || path === '/download/mac')) {
       const os = path.endsWith('/windows') ? 'windows' : 'mac';
       const targetUrl =
         (os === 'windows' ? env.WIN_INSTALLER_URL : env.MAC_INSTALLER_URL) || DEFAULT_URLS[os];
 
-      // Only log human clicks in MINNIE_KV (skip crawlers/prefetchers, and skip pre-release 404s)
-      if (env.MINNIE_KV && !isBotOrPrefetch(request)) {
+      // Only log human GET clicks in MINNIE_KV (skip crawlers/prefetchers/HEAD, and skip missing OS assets / 404s)
+      if (method === 'GET' && env.MINNIE_KV && !isBotOrPrefetch(request)) {
         ctx.waitUntil(
           (async () => {
             if (usesGitHubReleases(env)) {
               const gh = await fetchGitHubReleaseCounts();
-              if (gh.ok && !gh.hasReleases) return; // Release not uploaded yet — don't count 404 clicks
+              if (gh.ok) {
+                const osReady = os === 'windows' ? gh.hasWin : gh.hasMac;
+                if (!gh.hasReleases || !osReady) return; // Asset not uploaded yet — don't count 404 clicks
+              }
             }
             const kv = env.MINNIE_KV;
             const country = request.headers.get('CF-IPCountry') || 'XX';
@@ -136,8 +145,8 @@ export default {
     }
 
     // 2. GET /api/stats
-    // Authoritative public counter: uses GitHub Releases real binary download_count
-    // whenever hosted on tinobruno/MinnieMoe Releases (falling back to KV only if hosted elsewhere).
+    // Combines instant bot-filtered MINNIE_KV human clicks with GitHub Releases download_count
+    // via Math.max() once a real release asset exists (auto-purging pre-release 404 hits).
     if (method === 'GET' && path === '/api/stats') {
       const gh = await fetchGitHubReleaseCounts();
       const ghMode = usesGitHubReleases(env);
@@ -170,7 +179,8 @@ export default {
       const kvMac = parseInt(mac || '0', 10) || 0;
 
       // Auto-purge any pre-release crawler hits stored in KV before the first GitHub Release exists
-      if (ghMode && gh.ok && !gh.hasReleases && (kvTotal > 0 || kvWin > 0 || kvMac > 0)) {
+      const preReleaseEmpty = ghMode && gh.ok && !gh.hasReleases;
+      if (preReleaseEmpty && (kvTotal > 0 || kvWin > 0 || kvMac > 0)) {
         ctx.waitUntil(
           Promise.all([
             kv.put('downloads:total', '0'),
@@ -180,9 +190,9 @@ export default {
         );
       }
 
-      const pubTotal = ghMode ? (gh.ok ? gh.total : 0) : Math.max(kvTotal, gh.total);
-      const pubWin = ghMode ? (gh.ok ? gh.windows : 0) : Math.max(kvWin, gh.windows);
-      const pubMac = ghMode ? (gh.ok ? gh.mac : 0) : Math.max(kvMac, gh.mac);
+      const pubWin = preReleaseEmpty ? 0 : Math.max(kvWin, gh.windows);
+      const pubMac = preReleaseEmpty ? 0 : Math.max(kvMac, gh.mac);
+      const pubTotal = preReleaseEmpty ? 0 : Math.max(kvTotal, gh.total, pubWin + pubMac);
 
       return jsonRes({
         downloads_total: pubTotal,

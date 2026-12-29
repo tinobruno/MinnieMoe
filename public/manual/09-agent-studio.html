@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<!--
+  Official Minnie User Manual — Generated repeatably from MinnieTheMoEcher-DEV WebUI
+  Copyright (c) 2026 Tino Bruno — Sovereign Artificial Intelligence Lab • Brussels, Belgium
+  https://minniemoe.ai | https://tinobruno.eu
+-->
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 09: Agent Studio: Visual Workflows, Memory, Approval Queue &amp; Phone Gateway — Minnie User Manual</title>
+  <meta name="description" content="Turn any solved chat into a reusable 1-click assistant, wire visual multi-agent pipelines, schedule recurring morning briefings, review every outbound draft in one safety queue, search two-tier local memory, and control Minnie from WhatsApp or Telegram." />
+  <meta property="og:title" content="Chapter 09: Agent Studio: Visual Workflows, Memory, Approval Queue &amp; Phone Gateway — Minnie User Manual" />
+  <meta property="og:description" content="Turn any solved chat into a reusable 1-click assistant, wire visual multi-agent pipelines, schedule recurring morning briefings, review every outbound draft in one safety queue, search two-tier local memory, and control Minnie from WhatsApp or Telegram." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://minniemoe.ai/manual/09-agent-studio.html" />
+  <meta property="og:image" content="https://minniemoe.ai/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="tdm-reservation" content="1" />
+  <meta name="tdm-policy" content="https://ai-gpl.org/licenses/1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400..700&family=Google+Sans+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/manual/manual.css" />
+</head>
+<body class="manual-body">
+  <header class="site-header manual-header">
+    <div class="nav-inner">
+      <div class="manual-header-left">
+        <button type="button" class="manual-sidebar-toggle" id="manual-sidebar-toggle" aria-label="Toggle Manual Chapters">
+          <span>☰</span><span>Chapters</span>
+        </button>
+        <a href="/manual/" class="brand-logo" title="Minnie User Manual Home">
+          <svg class="brand-mark-svg" viewBox="0 0 1024 1024" aria-hidden="true">
+  <rect x="44" y="44" width="936" height="936" rx="212" fill="#121317" />
+  <g transform="translate(512, 516) scale(0.96) translate(-512, -525)">
+    <path d="M 228.3 768 L 215.6 282 L 512 488 L 808.4 282 L 795.7 768" fill="none" stroke="#ffffff" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 336.1 544.8 C 321.0 535.6, 311.4 523.8, 308.6 511.9 C 317.6 521.2, 328.6 529.7, 347.1 535.6 Z" fill="#ffffff"/>
+    <path d="M 323.8 569.8 C 310.7 564.6, 301.8 555.4, 299.0 544.8 C 308.6 552.1, 318.3 558.0, 332.0 559.3 Z" fill="#ffffff"/>
+    <ellipse cx="387" cy="637" rx="81" ry="131" fill="#ffffff"/>
+    <ellipse cx="387" cy="641.6" rx="34" ry="64" fill="#121317"/>
+    <path d="M 687.9 544.8 C 703.0 535.6, 712.6 523.8, 715.4 511.9 C 706.4 521.2, 695.4 529.7, 676.9 535.6 Z" fill="#ffffff"/>
+    <path d="M 700.2 569.8 C 713.3 564.6, 722.2 555.4, 725.0 544.8 C 715.4 552.1, 705.7 558.0, 692.0 559.3 Z" fill="#ffffff"/>
+    <ellipse cx="637" cy="637" rx="81" ry="131" fill="#ffffff"/>
+    <g transform="translate(637, 641.6)">
+      <path d="M -32.34 -19.78 A 34 64 0 1 1 -32.34 19.78 L 8.84 0 Z" fill="#121317"/>
+    </g>
+  </g>
+</svg>
+          <span class="brand-name">Minnie</span>
+          <span class="brand-badge">USER MANUAL • v2.10</span>
+        </a>
+        <a href="/" class="manual-home-crumb" title="Back to minniemoe.ai Home">← minniemoe.ai</a>
+      </div>
+
+      <button type="button" class="manual-search-trigger" onclick="openManualSearch()" aria-label="Search User Manual">
+        <span class="search-lbl">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search functions, tabs, tools...</span>
+        </span>
+        <span class="kbd-pill">Ctrl K</span>
+      </button>
+
+      <div class="nav-cta-group">
+        <div class="ui-theme-pill" role="group" aria-label="Minnie UI Screenshot Theme">
+          <button type="button" class="active" data-set-ui-theme="light" onclick="setManualUiTheme('light')" title="Show Minnie UI screenshots in Light Mode">☀️ Light UI</button>
+          <button type="button" data-set-ui-theme="dark" onclick="setManualUiTheme('dark')" title="Show Minnie UI screenshots in Dark Studio Mode">🌙 Dark UI</button>
+        </div>
+        <a href="/#download" class="btn btn-sm btn-dark">Download</a>
+      </div>
+    </div>
+  </header>
+  <div class="manual-shell">
+    <aside class="manual-sidebar" id="manual-sidebar" aria-label="Manual Navigation">
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">User Manual</div>
+        <ul class="sidebar-chapter-list">
+          <li><a href="/manual/" class="sidebar-chapter-link"><span class="sidebar-ch-num">00</span><span>Manual Overview &amp; Fast Start</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part I — Getting Started &amp; Everyday Chat</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/01-getting-started.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">01</span><span>First Launch &amp; Model Hub</span></a>
+          </li>
+          <li>
+            <a href="/manual/02-chat-and-vision.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">02</span><span>Private Chat &amp; Vision</span></a>
+          </li>
+          <li>
+            <a href="/manual/03-parallel-multitasking.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">03</span><span>0 MB Multitasking &amp; Side Questions</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part II — Live Apps, 3D &amp; Creative Media</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/04-live-apps-and-autofix.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">04</span><span>Live Apps, Code IDE &amp; 1-Click Fix</span></a>
+          </li>
+          <li>
+            <a href="/manual/05-3d-studio.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">05</span><span>Interactive 3D Studio</span></a>
+          </li>
+          <li>
+            <a href="/manual/06-creative-studio.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">06</span><span>Creative Studio (Image, Video &amp; Voice)</span></a>
+          </li>
+          <li>
+            <a href="/manual/07-playlists-and-media.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">07</span><span>Playlists &amp; Media Dock</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part III — Browser, Autonomous Agents &amp; Memory</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/08-browser-assistant.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">08</span><span>Logged-In Browser Assistant</span></a>
+          </li>
+          <li>
+            <a href="/manual/09-agent-studio.html" class="sidebar-chapter-link active"><span class="sidebar-ch-num">09</span><span>Agent Studio, Memory &amp; WhatsApp</span></a>
+            <ul class="sidebar-subnav">
+              <li><a href="#my-agents-and-distillation">My Agents Gallery &amp; 1-Click ✨ Chat → Agent Distillation</a></li>
+              <li><a href="#agent-designer-contracts">Defining Agent Contracts, Self-Refining Loops &amp; Allowed Tools</a></li>
+              <li><a href="#visual-multi-agent-graph">Visual Multi-Agent DAG Graph &amp; Global State Blackboard</a></li>
+              <li><a href="#scheduler-and-community-hub">Cron Scheduler &amp; Public Community Hub (With PII Scrubber)</a></li>
+              <li><a href="#public-hub-gallery">Browsing &amp; Importing From the Public Agent Hub</a></li>
+              <li><a href="#outbound-human-approval-queue">Outbound Human Approval &amp; Batch Commit Queue</a></li>
+              <li><a href="#two-tier-local-memory">Two-Tier Local Memory (Episodic Search + Distilled Facts)</a></li>
+              <li><a href="#mobile-messaging-gateway">Two-Way Phone Control (WhatsApp Web &amp; Telegram Gateway)</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar-part-group">
+        <div class="sidebar-part-label">Part IV — Multi-Device Swarm, Telemetry &amp; Power Tools</div>
+        <ul class="sidebar-chapter-list">
+          <li>
+            <a href="/manual/10-swarm-and-mobile.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">10</span><span>LAN Swarm, Pipeline &amp; Phone App</span></a>
+          </li>
+          <li>
+            <a href="/manual/11-server-and-experts.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">11</span><span>Server, KV Cache &amp; MoE Experts</span></a>
+          </li>
+          <li>
+            <a href="/manual/12-settings-and-mcp.html" class="sidebar-chapter-link"><span class="sidebar-ch-num">12</span><span>Settings, Search &amp; MCP Tools</span></a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <main class="manual-main">
+      <div class="chapter-hero">
+        <div class="chapter-eyebrow"><span>CHAPTER 09 • AUTONOMOUS PERSONAL ASSISTANTS</span></div>
+        <h1 class="chapter-title">Agent Studio: Visual Workflows, Memory, Approval Queue &amp; Phone Gateway</h1>
+        <p class="chapter-lead">Turn any solved chat into a reusable 1-click assistant, wire visual multi-agent pipelines, schedule recurring morning briefings, review every outbound draft in one safety queue, search two-tier local memory, and control Minnie from WhatsApp or Telegram.</p>
+        <div class="chapter-pills"><span class="chapter-pill">1-Click Chat → Agent</span><span class="chapter-pill">Visual DAG Graph Builder</span><span class="chapter-pill">Cron &amp; Interval Scheduler</span><span class="chapter-pill">Community Hub &amp; PII Scrubber</span><span class="chapter-pill">Outbound Approval Queue</span><span class="chapter-pill">Two-Tier Local Memory</span><span class="chapter-pill">WhatsApp &amp; Telegram Gateway</span></div>
+      </div>
+      <section class="manual-section" id="my-agents-and-distillation">
+        <h2>1. My Agents Gallery &amp; 1-Click ✨ Chat → Agent Distillation <a href="#my-agents-and-distillation" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Switch the top-right pill to <strong><code>Agentic</code></strong> and click <strong><code>Agent Studio</code></strong> in the left sidebar. You don't need to know prompt engineering or Python frameworks to build reliable agents:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → My Agents Gallery</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agents_gallery.light.webp" data-light="/manual/assets/09_agents_gallery.light.webp" data-dark="/manual/assets/09_agents_gallery.dark.webp" alt="Minnie Studio → Agent Studio → My Agents Gallery" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Manage reusable Worker, Self-Looping Critic, and Orchestrator agents — or click &#x27;✨ Chat → Agent&#x27; to distill any successful conversation into a clean, repeatable agent.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>7 Agent Studio Sub-Tabs</strong>Move between My Agents, Multi-Agent Graph, Scheduler, Public Hub, Outbound Approval, Memory, and Mobile Gateway.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>✨ Chat → Agent Distillation</strong>Analyzes a multi-turn conversation, strips out dead ends and typos, and extracts a clean reusable Master Prompt + tool list!</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>SKILL.md Import &amp; Export</strong>Import or export portable markdown skill definitions compatible across modern agent ecosystems.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">4</span>
+              <div><strong>Role Badges (Worker / Self-Loop / Orchestrator)</strong>Run any agent immediately in headless background mode or stream its live work inside Chat.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <section class="manual-section" id="agent-designer-contracts">
+        <h2>2. Defining Agent Contracts, Self-Refining Loops &amp; Allowed Tools <a href="#agent-designer-contracts" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Click <strong>New Agent</strong> (or edit any existing agent) to open the <strong>Agent Designer</strong> modal, where you can configure typed input/output ports, automatic self-checking loops, and least-privilege tool access:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → Define Agent Node Designer</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agent_designer_modal.light.webp" data-light="/manual/assets/09_agent_designer_modal.light.webp" data-dark="/manual/assets/09_agent_designer_modal.dark.webp" alt="Minnie Studio → Agent Studio → Define Agent Node Designer" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Configure an agent&#x27;s Input/Output port contracts, Self-Iterating Quality Loop (e.g. up to 3× retries until 0 errors), outbound approval gating, and exact allowed tools.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Input &amp; Output Port Contracts</strong>Define named inputs (e.g. app_spec) and outputs (e.g. verified_html) so agents snap together cleanly in visual graphs.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Self-Iterating Feedback Loop</strong>Lets an agent critique and refine its own work automatically until its stop condition passes.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>Least-Privilege Tool Checkboxes</strong>Grant only the specific tools an agent needs (e.g. web_search + read_file without write_file).</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <section class="manual-section" id="visual-multi-agent-graph">
+        <h2>3. Visual Multi-Agent DAG Graph &amp; Global State Blackboard <a href="#visual-multi-agent-graph" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>For bigger workflows, open the <strong><code>App Graph</code></strong> sub-tab to chain specialized agents together visually — for example, a <strong>Web &amp; Paper Scout</strong> feeding a <strong>3× Self-Healing Chart Builder</strong> feeding an <strong>Editorial Briefing Orchestrator</strong>:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → Visual Multi-Agent App Graph</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agents_dag_graph.light.webp" data-light="/manual/assets/09_agents_dag_graph.light.webp" data-dark="/manual/assets/09_agents_dag_graph.dark.webp" alt="Minnie Studio → Agent Studio → Visual Multi-Agent App Graph" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Drag nodes onto the canvas, wire outputs to inputs with conditional edges (always / on_pass / on_fail), and watch live node-by-node execution traces and the shared Global State Blackboard.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Interactive Node &amp; Wire Canvas</strong>Connect START entry nodes, self-looping workers, and orchestrators by dragging between IN and OUT ports.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Selected Node Inspector &amp; Global Blackboard</strong>Inspect each node&#x27;s template variables ({{input}}, {{state.findings}}) and live shared blackboard keys.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>Live Multi-Agent Execution Trace</strong>Follow every node transition, tool call, and timing milestone in real time.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <section class="manual-section" id="scheduler-and-community-hub">
+        <h2>4. Cron Scheduler &amp; Public Community Hub (With PII Scrubber) <a href="#scheduler-and-community-hub" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Because local tokens cost <strong>€0.00 forever</strong>, you can run helpful background assistants 24/7 without worrying about runaway API bills:</p>
+<ul>
+  <li><strong><code>Scheduler</code> Sub-Tab:</strong> Trigger any prompt, Agent, or Multi-Agent App once at a specific date/time, on a simple interval (every 4 hours), or on a standard 5-field Cron expression (e.g. <code>30 8 * * 1-5</code> for 08:30 every weekday morning).</li>
+  <li><strong><code>Public Hub</code> Sub-Tab:</strong> Discover and 1-click import community Agents &amp; Multi-Agent Apps — or share your own creations safely through Minnie's built-in <strong>PII &amp; Secret Scrubber</strong>, which automatically strips API keys, local file paths, emails, and personal identifiers before export.</li>
+</ul>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → Cron &amp; Interval Task Scheduler</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agents_scheduler.light.webp" data-light="/manual/assets/09_agents_scheduler.light.webp" data-dark="/manual/assets/09_agents_scheduler.dark.webp" alt="Minnie Studio → Agent Studio → Cron &amp; Interval Task Scheduler" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Schedule recurring offline document organizers, morning briefings, and research pipelines with 1-click Run Now, Pause, and session history links.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Cron, Interval &amp; One-Shot Schedules</strong>Run agents automatically in the background whenever Minnie is open in your system tray.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Run History &amp; 1-Click Session Jump</strong>Inspect duration, completion status, and open any past scheduled run as a full chat session.</div>
+            </div>
+          </div>
+        </figure>
+        
+
+      </section>
+      <section class="manual-section" id="public-hub-gallery">
+        <h2>5. Browsing &amp; Importing From the Public Agent Hub <a href="#public-hub-gallery" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Open the <strong><code>Public Hub</code></strong> sub-tab to browse ready-made agents for contract review, 3D parametric design, codebase mapping, and everyday family planning:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → Public Agent Repository &amp; Community Hub</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agents_hub.light.webp" data-light="/manual/assets/09_agents_hub.light.webp" data-dark="/manual/assets/09_agents_hub.dark.webp" alt="Minnie Studio → Agent Studio → Public Agent Repository &amp; Community Hub" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Import community-shared Agents and Multi-Agent DAGs into your local studio in one click — every imported prompt and tool list is 100% transparent and editable.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Synced Community Registry</strong>Search and filter verified single-node Agents and multi-node DAG Applications.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Transparent Local Import</strong>Imported agents live as plain JSON/SKILL.md files in your local agents/ folder with no hidden remote execution.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <section class="manual-section" id="outbound-human-approval-queue">
+        <h2>6. Outbound Human Approval &amp; Batch Commit Queue <a href="#outbound-human-approval-queue" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Autonomous agents should save you time without ever risking an embarrassing email or unintended social post. Whenever an agent drafts an external message, email, issue comment, or post, it lands in the <strong><code>Approval Queue</code></strong>:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → Outbound Human Approval Queue</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agents_approval_queue.light.webp" data-light="/manual/assets/09_agents_approval_queue.light.webp" data-dark="/manual/assets/09_agents_approval_queue.dark.webp" alt="Minnie Studio → Agent Studio → Outbound Human Approval Queue" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Review, edit inline in Split/Preview/Edit view, and explicitly Approve or Reject every outbound action singly or in batch.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Connected Accounts Strip</strong>Shows which external connectors or authenticated browser targets are configured.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>Inline Draft Preview &amp; Editor</strong>Read the exact recipient, subject, word count, and body — and tweak wording right inside the queue card before sending.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>Explicit Approve / Reject Controls</strong>Nothing leaves your computer until you click Commit / Approve.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <section class="manual-section" id="two-tier-local-memory">
+        <h2>7. Two-Tier Local Memory (Episodic Search + Distilled Facts) <a href="#two-tier-local-memory" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Minnie remembers your ongoing projects across weeks and months while keeping every byte 100% on your own drive through a <strong>Two-Tier Local Memory</strong> architecture:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → Two-Tier Local Memory</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agents_memory.light.webp" data-light="/manual/assets/09_agents_memory.light.webp" data-dark="/manual/assets/09_agents_memory.dark.webp" alt="Minnie Studio → Agent Studio → Two-Tier Local Memory" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Tier 1 searches every past conversation instantaneously with BM25 ranking; Tier 2 distills durable personal and project facts that you can inspect, edit, pin, or delete anytime.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Tier 1 — Episodic Saved-Chat Search</strong>Instant full-text BM25 recall across all saved sessions with highlighted context snippets and 1-click session jump.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>1-Click &amp; Idle Auto-Distillation</strong>Automatically extracts durable facts from new chats during GPU idle moments.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>Tier 2 — Transparent Global Memory Facts</strong>Organized into User &amp; Hardware, Active Projects, Preferences, and Lessons — uncheck, edit, pin, or delete any fact in plain text.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <section class="manual-section" id="mobile-messaging-gateway">
+        <h2>8. Two-Way Phone Control (WhatsApp Web &amp; Telegram Gateway) <a href="#mobile-messaging-gateway" class="sec-anchor" aria-label="Permalink">#</a></h2>
+        
+<p>Step away from your desk while staying connected to your personal home AI. Open the <strong><code>Mobile Gateway</code></strong> sub-tab to pair <strong>WhatsApp Web</strong> (zero API keys — uses your own encrypted <em>"Message yourself"</em> chat!) or a private <strong>Telegram Bot</strong>:</p>
+
+        <figure class="ui-figure">
+          <div class="ui-figure-bar">
+            <div class="ui-figure-path">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Minnie Studio → Agent Studio → Mobile Notifications &amp; Two-Way Messaging Gateway</span>
+            </div>
+            <div class="ui-figure-actions">
+              <button type="button" class="ui-mini-toggle" onclick="toggleManualUiTheme(event)">🌙 View Dark UI</button>
+              <span class="ui-zoom-hint">🔍 Click to zoom</span>
+            </div>
+          </div>
+          <div class="ui-figure-stage">
+            <img class="manual-theme-img" src="/manual/assets/09_agents_mobile_gateway.light.webp" data-light="/manual/assets/09_agents_mobile_gateway.light.webp" data-dark="/manual/assets/09_agents_mobile_gateway.dark.webp" alt="Minnie Studio → Agent Studio → Mobile Notifications &amp; Two-Way Messaging Gateway" loading="lazy" />
+          </div>
+          <figcaption class="ui-figure-caption">Receive push alerts when long jobs finish or need approval, and message your home Minnie from your phone via WhatsApp or Telegram.</figcaption>
+          <div class="ui-callouts">
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">1</span>
+              <div><strong>Zero-API-Key WhatsApp Pairing</strong>Pair your own WhatsApp &#x27;Message yourself&#x27; thread via local QR code inside Minnie&#x27;s encrypted browser profile.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">2</span>
+              <div><strong>DPAPI-Encrypted Telegram Bot</strong>Optional Telegram Bot token encrypted with OS credentials and locked strictly to your personal numeric Chat ID.</div>
+            </div>
+            <div class="ui-callout-item">
+              <span class="ui-callout-badge">3</span>
+              <div><strong>Event Notification Checkboxes</strong>Get notified on your phone when a scheduled agent completes, queues an approval draft, or needs browser login help.</div>
+            </div>
+          </div>
+        </figure>
+        
+      </section>
+      <nav class="chapter-pager" aria-label="Chapter Pagination">
+        <a href="/manual/08-browser-assistant.html" class="pager-card prev"><span class="pager-dir">← Previous • Chapter 08</span><span class="pager-title">Authenticated 🌐 Browser Assistant &amp; Live Canvas Takeover</span></a>
+        <a href="/manual/10-swarm-and-mobile.html" class="pager-card next"><span class="pager-dir">Next • Chapter 10 →</span><span class="pager-title">LAN Swarm, Multi-PC Pipeline Parallelism &amp; Phone Companion</span></a>
+      </nav>
+    </main>
+    <aside class="manual-onpage-toc" aria-label="On This Page">
+      <div class="onpage-toc-title">On This Page</div>
+      <ul class="onpage-toc-list">
+          <li><a href="#my-agents-and-distillation">My Agents Gallery &amp; 1-Click ✨ Chat → Agent Distillation</a></li>
+          <li><a href="#agent-designer-contracts">Defining Agent Contracts, Self-Refining Loops &amp; Allowed Tools</a></li>
+          <li><a href="#visual-multi-agent-graph">Visual Multi-Agent DAG Graph &amp; Global State Blackboard</a></li>
+          <li><a href="#scheduler-and-community-hub">Cron Scheduler &amp; Public Community Hub (With PII Scrubber)</a></li>
+          <li><a href="#public-hub-gallery">Browsing &amp; Importing From the Public Agent Hub</a></li>
+          <li><a href="#outbound-human-approval-queue">Outbound Human Approval &amp; Batch Commit Queue</a></li>
+          <li><a href="#two-tier-local-memory">Two-Tier Local Memory (Episodic Search + Distilled Facts)</a></li>
+          <li><a href="#mobile-messaging-gateway">Two-Way Phone Control (WhatsApp Web &amp; Telegram Gateway)</a></li>
+      </ul>
+    </aside>
+  </div>
+  <!-- Instant Search Modal (Ctrl+K / ⌘K) -->
+  <div id="manual-search-modal" class="manual-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Search Minnie User Manual" onclick="closeManualSearch(event)">
+    <div class="manual-search-dialog" onclick="event.stopPropagation()">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="manual-search-input" placeholder="Search Minnie features (e.g. Model Hub, Fix, 3D GLB, WhatsApp, Swarm, Memory, MCP)..." autocomplete="off" />
+        <button type="button" class="kbd-pill" onclick="closeManualSearch()" style="cursor:pointer;">Esc</button>
+      </div>
+      <div id="manual-search-results" class="search-results-box"></div>
+    </div>
+  </div>
+
+  <!-- Full-Resolution 2x Retina Screenshot Lightbox -->
+  <div id="manual-lightbox" class="manual-lightbox hidden" role="dialog" aria-modal="true" aria-label="Zoomed UI Screenshot" onclick="closeManualLightbox(event)">
+    <div class="lightbox-toolbar" onclick="event.stopPropagation()">
+      <span class="lightbox-title" id="manual-lightbox-title">Minnie Studio UI</span>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <div class="ui-theme-pill">
+          <button type="button" class="active" data-set-ui-theme="light" onclick="setManualUiTheme('light')">☀️ Light UI</button>
+          <button type="button" data-set-ui-theme="dark" onclick="setManualUiTheme('dark')">🌙 Dark UI</button>
+        </div>
+        <button type="button" class="lightbox-close-btn" onclick="closeManualLightbox(event)">Close ✕</button>
+      </div>
+    </div>
+    <img id="manual-lightbox-img" src="" alt="Zoomed Minnie UI" onclick="event.stopPropagation()" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <div>&copy; 2026 Tino Bruno • Sovereign AI Lab • Brussels, Belgium (<a href="https://minniemoe.ai">minniemoe.ai</a> · <a href="https://tinobruno.eu" target="_blank" rel="noopener">tinobruno.eu</a>)</div>
+        <div><a href="/">Home</a> · <a href="/manual/">User Manual</a> · <a href="/#download">Download Minnie v2.10</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/manual/manual.js"></script>
+</body>
+</html>

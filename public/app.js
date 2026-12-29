@@ -111,20 +111,30 @@ async function fetchStats() {
       fetch('/api/stats', { cache: 'no-store' }).catch(() => null),
       fetchGitHubDownloadsDirect(),
     ]);
+    let apiTotal = 0;
+    let apiWin = 0;
+    let apiMac = 0;
     if (statsRes && statsRes.ok) {
       const data = await statsRes.json();
-      state.downloadsTotal = data.downloads_total ?? 0;
-      state.downloadsWindows = data.downloads_windows ?? 0;
-      state.downloadsMac = data.downloads_mac ?? 0;
+      apiTotal = data.downloads_total ?? 0;
+      apiWin = data.downloads_windows ?? 0;
+      apiMac = data.downloads_mac ?? 0;
       state.likesTotal = data.likes_total ?? 0;
       state.liked = Boolean(data.liked || localStorage.getItem('minnie_liked') === '1');
       if (data.checksums) state.checksums = data.checksums;
     }
-    if (gh) {
-      state.downloadsTotal = gh.total;
-      state.downloadsWindows = gh.windows;
-      state.downloadsMac = gh.mac;
-    }
+    const ghTotal = gh ? gh.total : 0;
+    const ghWin = gh ? gh.windows : 0;
+    const ghMac = gh ? gh.mac : 0;
+
+    state.downloadsWindows = Math.max(state.downloadsWindows, apiWin, ghWin);
+    state.downloadsMac = Math.max(state.downloadsMac, apiMac, ghMac);
+    state.downloadsTotal = Math.max(
+      state.downloadsTotal,
+      apiTotal,
+      ghTotal,
+      state.downloadsWindows + state.downloadsMac
+    );
     renderStats();
   } catch (_) {}
 }
