@@ -10,20 +10,20 @@ using this official binary distribution of Minnie and/or the Moecher runtime
 End-User License Agreement ("Agreement"). If you do not agree to these terms,
 do not install or run the Software.
 
-1. BINARY-ONLY FREEWARE GRANT (PERSONAL & INTERNAL EVALUATION USE)
+1. BINARY-ONLY FREEWARE GRANT (LAWFUL PERSONAL & INTERNAL EVALUATION USE)
    Subject to your continuous compliance with this Agreement, Tino Bruno
    ("Licensor") grants you (provided you are not an Excluded AI Provider under
-   Section 4) a revocable, non-exclusive, non-transferable, non-sublicensable,
+   Section 5) a revocable, non-exclusive, non-transferable, non-sublicensable,
    royalty-free license solely to install and execute the unmodified object-code
    binaries of the Software on computers that you own or personally control for
-   your personal, educational, research, or internal evaluation use.
+   lawful personal, educational, research, or internal evaluation use.
 
-   You retain 100% ownership of the text, code, documents, 3D scenes, images,
-   audio, video, skills, and workflows that you generate locally using the
-   Software, subject to the license terms of whichever third-party AI model
+   You retain 100% ownership of the lawful text, code, documents, 3D scenes,
+   images, audio, video, skills, and workflows that you generate locally using
+   the Software, subject to the license terms of whichever third-party AI model
    weights you choose to load.
 
-2. NO SOURCE-CODE GRANT & STRICT RESTRICTIONS
+2. NO SOURCE-CODE GRANT & COMMERCIAL RESTRICTIONS
    This official release is a proprietary binary-only distribution (distinct
    from any separate, limited Community Edition source snapshot that Licensor
    may independently publish). Except to the narrow extent expressly permitted
@@ -42,17 +42,45 @@ do not install or run the Software.
    (d) remove, obscure, or alter any copyright, attribution, trademark, or
        statutory TDM reservation notices in or displayed by the Software.
 
-   For commercial workplace licensing, OEM/SDK embedding, or European Union /
-   Public-Sector institutional deployments, contact Licensor via
-   https://minniemoe.ai.
+   For enterprise, OEM/SDK embedding, or European Union / Public-Sector
+   institutional deployments, see https://x10studio.ai or contact Licensor.
 
-3. TRADEMARKS
-   "Minnie", "Moecher", "MinnieMoe", "MinnieTheMoEcher", "minniemoe.ai",
-   "minniemoe.net", and associated logos and icons are proprietary trademarks
-   of Tino Bruno. Nothing in this Agreement grants any license to use these
-   marks for third-party products or services.
+3. ACCEPTABLE USE, ANTI-HACKING PROHIBITION & SOLE OPERATOR RESPONSIBILITY
+   The Software is a general-purpose local productivity, creative, and defensive
+   development workstation. As an express condition of this license, you agree
+   that you will NOT use (or permit any person, script, scheduled task, or
+   autonomous agent under your control to use) the Software — including its
+   Agentic workflows, Live Browser, URL fetching, Host Execution, Swarm RPC, or
+   static Security Code Auditor — directly or indirectly to:
+   (a) access, probe, port-scan, vulnerability-scan, fuzz, exploit, disrupt,
+       overload (DoS/DDoS), or interfere with any computer system, server,
+       institution, API, account, or network that you do not own or hold prior,
+       explicit written authorization from the system owner to test;
+   (b) commit or facilitate any offense under Directive (EU) 2013/40/EU on
+       attacks against information systems, national cybercrime statutes, data
+       protection laws, or computer fraud and abuse laws worldwide;
+   (c) develop, compile, obfuscate, or distribute malware, ransomware, spyware,
+       credential harvesters, phishing campaigns, spam, or automated abuse; or
+   (d) bypass authentication, access controls, rate limits, anti-bot gates, or
+       security boundaries of any third-party service.
 
-4. EXCLUSION OF NON-RECIPROCAL AI PROVIDERS & STATUTORY EU TDM RESERVATION
+   SOLE OPERATOR RESPONSIBILITY: All AI inference, tool calls, browser sessions,
+   host commands, and outbound network requests initiated by the Software run
+   locally on your hardware, over your internet connection, and under your sole
+   direction and supervision. Advanced capabilities (such as Agentic Mode, File
+   Write, Host Execution, Browser Automation, and LAN access) are disabled or
+   gated by default; enabling any such capability is done entirely at your own
+   risk and legal responsibility. Licensor neither monitors, routes, controls,
+   nor assumes any responsibility for prompts, agents, commands, or outbound
+   traffic generated on your systems.
+
+4. TRADEMARKS
+   "Minnie", "Moecher", "MinnieMoe", "Minnie Anywhere", "MinnieTheMoEcher",
+   "minniemoe.ai", "minniemoe.net", "x10studio.ai", and associated logos and
+   icons are proprietary trademarks of Tino Bruno. Nothing in this Agreement
+   grants any license to use these marks for third-party products or services.
+
+5. EXCLUSION OF NON-RECIPROCAL AI PROVIDERS & STATUTORY EU TDM RESERVATION
    Zero license or permission under this Agreement is granted to Anthropic, PBC
    or to any Commercial Foundation Model Provider (or data broker, contractor,
    crawler, or agent acting on its behalf) that fails to maintain at least two
@@ -66,33 +94,41 @@ do not install or run the Software.
    the Software, its interfaces, prompts, agents, and documentation are
    expressly reserved.
 
-5. PRIVACY & LOCAL EXECUTION
-   The Software executes AI inference locally on your hardware by default. If
-   you voluntarily download models from third-party hubs (such as Hugging Face),
-   configure external cloud API keys, or connect to optional minniemoe.ai /
-   minniemoe.net services, those network connections are initiated at your
-   direction and subject to the respective service terms.
+6. PRIVACY & THIRD-PARTY PERMISSIVE COMPONENTS
+   The Software executes AI inference locally on your hardware by default. Any
+   connections to third-party model hubs, external APIs, or optional
+   minniemoe.ai / minniemoe.net services are initiated at your direction.
+   Permissive open-source component notices (MIT, zlib, Unlicense, SIL OFL,
+   Apache-2.0, and platform System Libraries) are listed in
+   THIRD_PARTY_NOTICES.md.
 
-6. THIRD-PARTY PERMISSIVE COMPONENTS & SYSTEM LIBRARIES
-   Attributions and permissive license notices (MIT, zlib, Unlicense, SIL OFL,
-   Apache-2.0, and vendor System Library redistributables such as NVIDIA cuBLAS
-   and Microsoft Edge WebView2 Loader) are provided in THIRD_PARTY_NOTICES.md.
-
-7. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+7. DISCLAIMER OF WARRANTY, LIMITATION OF LIABILITY & USER INDEMNIFICATION
    TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
    "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
    INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-   PURPOSE, ACCURACY OF AI OUTPUTS, OR NON-INFRINGEMENT. IN NO EVENT SHALL THE
-   LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR
-   EXEMPLARY DAMAGES (INCLUDING LOSS OF DATA, BUSINESS INTERRUPTION, OR ACTIONS
-   TAKEN BY AUTONOMOUS AGENTS OR HOST EXECUTION TOOLS ENABLED BY THE USER), EVEN
-   IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+   PURPOSE, ACCURACY OR SAFETY OF AI OUTPUTS, OR NON-INFRINGEMENT. IN NO EVENT
+   SHALL LICENSOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+   CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES (INCLUDING LOSS OF DATA,
+   SYSTEM COMPROMISE, THIRD-PARTY CLAIMS, REGULATORY FINES, OR ACTIONS TAKEN BY
+   AUTONOMOUS AGENTS, BROWSER SESSIONS, OR HOST EXECUTION TOOLS ENABLED BY YOU),
+   EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
-8. TERMINATION & GOVERNING LAW
-   This license terminates automatically and immediately without notice if you
-   breach any provision of this Agreement. Upon termination, you must cease all
-   use of and destroy all copies of the Software. Sections 2 through 8 survive
-   termination. If any provision is held unenforceable under mandatory local law
-   (including European Union civil and consumer law), it shall be enforced to
-   the maximum permissible extent while the remainder stays in full force.
+   INDEMNIFICATION: You agree to defend, indemnify, and hold harmless Tino Bruno
+   (and any affiliated entities) from and against any and all claims, demands,
+   investigations, liabilities, damages, fines, losses, and legal fees arising
+   out of or related to (i) your breach of this Agreement (including Section 3),
+   (ii) any outbound network traffic, automated actions, commands, or content
+   generated or transmitted through your installation of the Software, or
+   (iii) your violation of any law or the rights of any third party or
+   institution.
 
+8. AUTOMATIC TERMINATION & GOVERNING LAW
+   This license terminates automatically and immediately, without notice, upon
+   any breach of this Agreement (expressly including any unlawful or
+   unauthorized use under Section 3). Upon termination, any continued use of
+   the Software is unauthorized, and you must immediately cease all execution
+   and destroy all copies. Sections 2 through 8 survive termination. If any
+   provision is held unenforceable under mandatory local law (including
+   European Union and Belgian civil/consumer law), it shall be enforced to the
+   maximum permissible extent while all remaining provisions remain in full
+   force.
