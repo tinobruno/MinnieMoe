@@ -77,17 +77,54 @@ function renderStats() {
   }
 }
 
+async function fetchGitHubDownloadsDirect() {
+  try {
+    const res = await fetch('https://api.github.com/repos/tinobruno/MinnieMoe/releases?per_page=20', {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) return null;
+    const releases = await res.json();
+    if (!Array.isArray(releases)) return null;
+    let total = 0;
+    let windows = 0;
+    let mac = 0;
+    for (const rel of releases) {
+      if (rel && rel.draft) continue;
+      for (const asset of (rel && rel.assets) || []) {
+        const name = String(asset.name || '').toLowerCase();
+        if (name.endsWith('.txt') || name.endsWith('.sha256') || name.endsWith('.md')) continue;
+        const n = Number(asset.download_count || 0);
+        total += n;
+        if (name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip')) windows += n;
+        else if (name.includes('mac') || name.endsWith('.dmg')) mac += n;
+      }
+    }
+    return { total, windows, mac };
+  } catch (_) {
+    return null;
+  }
+}
+
 async function fetchStats() {
   try {
-    const res = await fetch('/api/stats', { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    state.downloadsTotal = data.downloads_total ?? 0;
-    state.downloadsWindows = data.downloads_windows ?? 0;
-    state.downloadsMac = data.downloads_mac ?? 0;
-    state.likesTotal = data.likes_total ?? 0;
-    state.liked = Boolean(data.liked || localStorage.getItem('minnie_liked') === '1');
-    if (data.checksums) state.checksums = data.checksums;
+    const [statsRes, gh] = await Promise.all([
+      fetch('/api/stats', { cache: 'no-store' }).catch(() => null),
+      fetchGitHubDownloadsDirect(),
+    ]);
+    if (statsRes && statsRes.ok) {
+      const data = await statsRes.json();
+      state.downloadsTotal = data.downloads_total ?? 0;
+      state.downloadsWindows = data.downloads_windows ?? 0;
+      state.downloadsMac = data.downloads_mac ?? 0;
+      state.likesTotal = data.likes_total ?? 0;
+      state.liked = Boolean(data.liked || localStorage.getItem('minnie_liked') === '1');
+      if (data.checksums) state.checksums = data.checksums;
+    }
+    if (gh) {
+      state.downloadsTotal = gh.total;
+      state.downloadsWindows = gh.windows;
+      state.downloadsMac = gh.mac;
+    }
     renderStats();
   } catch (_) {}
 }

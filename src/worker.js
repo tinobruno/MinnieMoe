@@ -169,9 +169,20 @@ export default {
       const kvWin = parseInt(win || '0', 10) || 0;
       const kvMac = parseInt(mac || '0', 10) || 0;
 
-      const pubTotal = ghMode && gh.ok ? gh.total : Math.max(kvTotal, gh.total);
-      const pubWin = ghMode && gh.ok ? gh.windows : Math.max(kvWin, gh.windows);
-      const pubMac = ghMode && gh.ok ? gh.mac : Math.max(kvMac, gh.mac);
+      // Auto-purge any pre-release crawler hits stored in KV before the first GitHub Release exists
+      if (ghMode && gh.ok && !gh.hasReleases && (kvTotal > 0 || kvWin > 0 || kvMac > 0)) {
+        ctx.waitUntil(
+          Promise.all([
+            kv.put('downloads:total', '0'),
+            kv.put('downloads:windows', '0'),
+            kv.put('downloads:mac', '0'),
+          ])
+        );
+      }
+
+      const pubTotal = ghMode ? (gh.ok ? gh.total : 0) : Math.max(kvTotal, gh.total);
+      const pubWin = ghMode ? (gh.ok ? gh.windows : 0) : Math.max(kvWin, gh.windows);
+      const pubMac = ghMode ? (gh.ok ? gh.mac : 0) : Math.max(kvMac, gh.mac);
 
       return jsonRes({
         downloads_total: pubTotal,
