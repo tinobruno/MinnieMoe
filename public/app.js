@@ -7,6 +7,7 @@ const state = {
   downloadsTotal: 0,
   downloadsWindows: 0,
   downloadsMac: 0,
+  downloadsLinux: 0,
   likesTotal: 0,
   liked: false,
   checksums: null,
@@ -16,16 +17,19 @@ function formatNum(n) {
   return Number(n || 0).toLocaleString();
 }
 
-/* 1. Prioritize Windows vs macOS CTA based on visitor OS */
+/* 1. Prioritize Windows vs macOS vs Linux CTA based on visitor OS */
 function prioritizeVisitorOS() {
   const ua = (navigator.userAgent || '').toLowerCase();
   const winBtn = document.getElementById('btn-dl-windows');
   const macBtn = document.getElementById('btn-dl-mac');
+  const linBtn = document.getElementById('btn-dl-linux');
   const navDl = document.getElementById('nav-download-btn');
   const row = document.getElementById('hero-cta-row');
   if (!winBtn || !macBtn || !row) return;
 
   const isMac = ua.includes('mac os') || ua.includes('macintosh');
+  const isLinux = !isMac && ua.includes('linux') && !ua.includes('android');
+
   if (isMac) {
     macBtn.classList.remove('btn-soft');
     macBtn.classList.add('btn-dark');
@@ -35,6 +39,16 @@ function prioritizeVisitorOS() {
     if (navDl) {
       navDl.href = '/download/mac';
       navDl.onclick = (e) => handleDownloadClick(e, 'mac');
+    }
+  } else if (isLinux && linBtn) {
+    linBtn.classList.remove('btn-soft');
+    linBtn.classList.add('btn-dark');
+    winBtn.classList.remove('btn-dark');
+    winBtn.classList.add('btn-soft');
+    row.insertBefore(linBtn, winBtn);
+    if (navDl) {
+      navDl.href = '/download/linux';
+      navDl.onclick = (e) => handleDownloadClick(e, 'linux');
     }
   } else if (navDl) {
     navDl.href = '/download/windows';
@@ -88,6 +102,7 @@ async function fetchGitHubDownloadsDirect() {
     let total = 0;
     let windows = 0;
     let mac = 0;
+    let linux = 0;
     for (const rel of releases) {
       if (rel && rel.draft) continue;
       for (const asset of (rel && rel.assets) || []) {
@@ -95,11 +110,12 @@ async function fetchGitHubDownloadsDirect() {
         if (name.endsWith('.txt') || name.endsWith('.sha256') || name.endsWith('.md')) continue;
         const n = Number(asset.download_count || 0);
         total += n;
-        if (name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip')) windows += n;
+        if (name.includes('linux') || name.endsWith('.deb') || name.endsWith('.tar.gz') || name.endsWith('.appimage')) linux += n;
+        else if (name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip')) windows += n;
         else if (name.includes('mac') || name.endsWith('.dmg')) mac += n;
       }
     }
-    return { total, windows, mac };
+    return { total, windows, mac, linux };
   } catch (_) {
     return null;
   }
@@ -114,11 +130,13 @@ async function fetchStats() {
     let apiTotal = 0;
     let apiWin = 0;
     let apiMac = 0;
+    let apiLin = 0;
     if (statsRes && statsRes.ok) {
       const data = await statsRes.json();
       apiTotal = data.downloads_total ?? 0;
       apiWin = data.downloads_windows ?? 0;
       apiMac = data.downloads_mac ?? 0;
+      apiLin = data.downloads_linux ?? 0;
       state.likesTotal = data.likes_total ?? 0;
       state.liked = Boolean(data.liked || localStorage.getItem('minnie_liked') === '1');
       if (data.checksums) state.checksums = data.checksums;
@@ -126,14 +144,16 @@ async function fetchStats() {
     const ghTotal = gh ? gh.total : 0;
     const ghWin = gh ? gh.windows : 0;
     const ghMac = gh ? gh.mac : 0;
+    const ghLin = gh ? gh.linux : 0;
 
     state.downloadsWindows = Math.max(state.downloadsWindows, apiWin, ghWin);
     state.downloadsMac = Math.max(state.downloadsMac, apiMac, ghMac);
+    state.downloadsLinux = Math.max(state.downloadsLinux, apiLin, ghLin);
     state.downloadsTotal = Math.max(
       state.downloadsTotal,
       apiTotal,
       ghTotal,
-      state.downloadsWindows + state.downloadsMac
+      state.downloadsWindows + state.downloadsMac + state.downloadsLinux
     );
     renderStats();
   } catch (_) {}
@@ -166,9 +186,13 @@ function handleDownloadClick(ev, os) {
 
   const tipWin = document.getElementById('tip-windows');
   const tipMac = document.getElementById('tip-mac');
+  const tipLin = document.getElementById('tip-linux');
   if (tipWin && tipMac) {
     tipWin.classList.toggle('hidden', os !== 'windows');
     tipMac.classList.toggle('hidden', os !== 'mac');
+  }
+  if (tipLin) {
+    tipLin.classList.toggle('hidden', os !== 'linux');
   }
 
   state.downloadsTotal += 1;

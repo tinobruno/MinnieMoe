@@ -5,6 +5,7 @@
 const DEFAULT_URLS = {
   windows: 'https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10-win-x64.exe',
   mac: 'https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-macos-arm64.dmg',
+  linux: 'https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-linux-amd64.deb',
 };
 
 const BOT_UA_RE =
@@ -30,7 +31,12 @@ function isBotOrPrefetch(request) {
 function usesGitHubReleases(env) {
   const w = (env.WIN_INSTALLER_URL || DEFAULT_URLS.windows).toLowerCase();
   const m = (env.MAC_INSTALLER_URL || DEFAULT_URLS.mac).toLowerCase();
-  return w.includes('github.com/tinobruno/minniemoe/') || m.includes('github.com/tinobruno/minniemoe/');
+  const l = (env.LINUX_INSTALLER_URL || DEFAULT_URLS.linux).toLowerCase();
+  return (
+    w.includes('github.com/tinobruno/minniemoe/') ||
+    m.includes('github.com/tinobruno/minniemoe/') ||
+    l.includes('github.com/tinobruno/minniemoe/')
+  );
 }
 
 function jsonRes(payload, status = 200) {
@@ -58,15 +64,17 @@ async function fetchGitHubReleaseCounts() {
       cf: { cacheTtl: 60, cacheEverything: true },
     });
     if (!res.ok) {
-      return { ok: false, hasReleases: false, hasWin: false, hasMac: false, total: 0, windows: 0, mac: 0 };
+      return { ok: false, hasReleases: false, hasWin: false, hasMac: false, hasLinux: false, total: 0, windows: 0, mac: 0, linux: 0 };
     }
     const releases = await res.json();
     let total = 0;
     let windows = 0;
     let mac = 0;
+    let linux = 0;
     let hasAssets = false;
     let hasWin = false;
     let hasMac = false;
+    let hasLinux = false;
     if (Array.isArray(releases)) {
       for (const rel of releases) {
         if (rel.draft) continue;
@@ -76,7 +84,10 @@ async function fetchGitHubReleaseCounts() {
           hasAssets = true;
           const n = Number(asset.download_count || 0);
           total += n;
-          if (name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip')) {
+          if (name.includes('linux') || name.endsWith('.deb') || name.endsWith('.tar.gz') || name.endsWith('.appimage')) {
+            hasLinux = true;
+            linux += n;
+          } else if (name.includes('win') || name.endsWith('.exe') || name.endsWith('.zip')) {
             hasWin = true;
             windows += n;
           } else if (name.includes('mac') || name.endsWith('.dmg')) {
@@ -86,9 +97,9 @@ async function fetchGitHubReleaseCounts() {
         }
       }
     }
-    return { ok: true, hasReleases: hasAssets, hasWin, hasMac, total, windows, mac };
+    return { ok: true, hasReleases: hasAssets, hasWin, hasMac, hasLinux, total, windows, mac, linux };
   } catch (_) {
-    return { ok: false, hasReleases: false, hasWin: false, hasMac: false, total: 0, windows: 0, mac: 0 };
+    return { ok: false, hasReleases: false, hasWin: false, hasMac: false, hasLinux: false, total: 0, windows: 0, mac: 0, linux: 0 };
   }
 }
 
@@ -98,11 +109,18 @@ export default {
     const path = url.pathname;
     const method = request.method.toUpperCase();
 
-    // 1. GET/HEAD /download/windows | /download/mac
-    if ((method === 'GET' || method === 'HEAD') && (path === '/download/windows' || path === '/download/mac')) {
-      const os = path.endsWith('/windows') ? 'windows' : 'mac';
+    // 1. GET/HEAD /download/windows | /download/mac | /download/linux
+    if (
+      (method === 'GET' || method === 'HEAD') &&
+      (path === '/download/windows' || path === '/download/mac' || path === '/download/linux')
+    ) {
+      const os = path.endsWith('/windows') ? 'windows' : path.endsWith('/mac') ? 'mac' : 'linux';
       const targetUrl =
-        (os === 'windows' ? env.WIN_INSTALLER_URL : env.MAC_INSTALLER_URL) || DEFAULT_URLS[os];
+        (os === 'windows'
+          ? env.WIN_INSTALLER_URL
+          : os === 'mac'
+            ? env.MAC_INSTALLER_URL
+            : env.LINUX_INSTALLER_URL) || DEFAULT_URLS[os];
 
       // Only log human GET clicks in MINNIE_KV (skip crawlers/prefetchers/HEAD, and skip missing OS assets / 404s)
       if (method === 'GET' && env.MINNIE_KV && !isBotOrPrefetch(request)) {
@@ -111,7 +129,7 @@ export default {
             if (usesGitHubReleases(env)) {
               const gh = await fetchGitHubReleaseCounts();
               if (gh.ok) {
-                const osReady = os === 'windows' ? gh.hasWin : gh.hasMac;
+                const osReady = os === 'windows' ? gh.hasWin : os === 'mac' ? gh.hasMac : gh.hasLinux;
                 if (!gh.hasReleases || !osReady) return; // Asset not uploaded yet — don't count 404 clicks
               }
             }
@@ -157,6 +175,7 @@ export default {
           downloads_total: gh.total,
           downloads_windows: gh.windows,
           downloads_mac: gh.mac,
+          downloads_linux: gh.linux,
           likes_total: 0,
           liked: false,
           checksums: env.RELEASE_CHECKSUMS || null,
@@ -166,10 +185,11 @@ export default {
       const ip = request.headers.get('CF-Connecting-IP') || '0.0.0.0';
       const ipHash = await hashIp(ip, env.IP_HASH_SALT || 'minniemoe-ai4all-2026');
 
-      const [total, win, mac, likes, likedMarker] = await Promise.all([
+      const [total, win, mac, lin, likes, likedMarker] = await Promise.all([
         kv.get('downloads:total'),
         kv.get('downloads:windows'),
         kv.get('downloads:mac'),
+        kv.get('downloads:linux'),
         kv.get('likes:total'),
         kv.get(`like:${ipHash}`),
       ]);
@@ -177,27 +197,31 @@ export default {
       const kvTotal = parseInt(total || '0', 10) || 0;
       const kvWin = parseInt(win || '0', 10) || 0;
       const kvMac = parseInt(mac || '0', 10) || 0;
+      const kvLin = parseInt(lin || '0', 10) || 0;
 
       // Auto-purge any pre-release crawler hits stored in KV before the first GitHub Release exists
       const preReleaseEmpty = ghMode && gh.ok && !gh.hasReleases;
-      if (preReleaseEmpty && (kvTotal > 0 || kvWin > 0 || kvMac > 0)) {
+      if (preReleaseEmpty && (kvTotal > 0 || kvWin > 0 || kvMac > 0 || kvLin > 0)) {
         ctx.waitUntil(
           Promise.all([
             kv.put('downloads:total', '0'),
             kv.put('downloads:windows', '0'),
             kv.put('downloads:mac', '0'),
+            kv.put('downloads:linux', '0'),
           ])
         );
       }
 
       const pubWin = preReleaseEmpty ? 0 : Math.max(kvWin, gh.windows);
       const pubMac = preReleaseEmpty ? 0 : Math.max(kvMac, gh.mac);
-      const pubTotal = preReleaseEmpty ? 0 : Math.max(kvTotal, gh.total, pubWin + pubMac);
+      const pubLin = preReleaseEmpty ? 0 : Math.max(kvLin, gh.linux);
+      const pubTotal = preReleaseEmpty ? 0 : Math.max(kvTotal, gh.total, pubWin + pubMac + pubLin);
 
       return jsonRes({
         downloads_total: pubTotal,
         downloads_windows: pubWin,
         downloads_mac: pubMac,
+        downloads_linux: pubLin,
         likes_total: parseInt(likes || '0', 10) || 0,
         liked: Boolean(likedMarker),
         checksums: env.RELEASE_CHECKSUMS || null,
