@@ -62,3 +62,4 @@ Copyright © 2026 **Tino Bruno** ([minniemoe.ai](https://minniemoe.ai) · [tinob
 - Official prebuilt **MinnieMoe** desktop releases are governed by the [**Official Binary End-User License Agreement (`EULA.txt`)**](EULA.txt) (including statutory Text and Data Mining reservation under EU Directive 2019/790 Art. 4(3) & EU AI Act Art. 53(1)(c)).
 - Permissive third-party component attributions are listed in [**`THIRD_PARTY_NOTICES.md`**](THIRD_PARTY_NOTICES.md).
 - Powered by the [**MinnieTheMoEcher**](https://github.com/tinobruno/MinnieTheMoEcher) bare-metal runtime architecture ([AI-GPL v1.0](https://ai-gpl.org/licenses/1.0)).
+
