@@ -51,7 +51,7 @@ Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, 
 ## ⭐ Support Independent `AI4ALL` & Feedback
 
 If **MinnieMoe** saves you from another monthly token subscription:
-- **Drop a ⭐ Star on this repository** and a **❤️ Like on [minniemoe.ai](https://minniemoe.ai)** to help more people discover free local AI!
+- **Like & Follow our [Official MinnieMoe Facebook Page](https://www.facebook.com/profile.php?id=61597832055921)** and **drop a ⭐ Star on this repository** to help more people discover free local AI!
 - **Bug Reports, Hardware Speeds & Ideas**: Open an issue in [**GitHub Issues**](https://github.com/tinobruno/MinnieMoe/issues).
 
 ---
