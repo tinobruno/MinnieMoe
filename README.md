@@ -4,7 +4,7 @@
   <b>Your Personal AI Studio, Engineered on Bare Metal (AI4ALL) — €0.00 / Token Forever.</b><br>
   <a href="https://minniemoe.ai"><b>minniemoe.ai</b></a> ·
   <a href="https://minniemoe.ai/manual/"><b>Visual User Manual</b></a> ·
-  <a href="https://github.com/tinobruno/MinnieMoe/releases/latest"><b>Download Windows &amp; Mac</b></a> ·
+  <a href="https://github.com/tinobruno/MinnieMoe/releases/latest"><b>Download Windows, Mac &amp; Linux</b></a> ·
   <a href="https://huggingface.co/TinoBruno"><b>1-Click Model Packs</b></a>
 </p>
 
@@ -24,18 +24,21 @@
 
 ## ⬇️ Official Desktop Downloads (`v2.10.1`)
 
-Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, powered by the bare-metal C++17 **`Moecher` / `MinnieTheMoEcher`** runtime) runs private chat, long-term local memory, self-healing live apps & 3D scenes, an authenticated browser assistant, and native GPU image, video & speech synthesis — **100% locally on the Windows PC or Apple Silicon Mac you already own**, with `0` Python, `0` Node.js, and `0` Docker dependencies.
+Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, powered by the bare-metal C++17 **`Moecher` / `MinnieTheMoEcher`** runtime) runs private chat, long-term local memory, self-healing live apps & 3D scenes, an authenticated browser assistant, and native GPU image, video & speech synthesis — **100% locally on the Windows PC, Apple Silicon Mac, or Linux PC you already own**, with `0` Python, `0` Node.js, and `0` Docker dependencies.
 
 | Platform | Official Download | Supported Hardware |
 | :--- | :--- | :--- |
 | **🪟 Windows 10 / 11 (64-bit)** | [**`Minnie-Setup-v2.10.1-win-x64.exe`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10.1-win-x64.exe) *(GUI Installer)*<br>[`Minnie-v2.10.1-win-x64-portable.zip`](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-win-x64-portable.zip) *(Portable ZIP)* | **NVIDIA GeForce RTX** (`CUDA`), **AMD Radeon RX** (`RDNA 3/4 HIP`), & **Universal Multi-ISA CPU** (`AVX-512` / `AVX-VNNI` / `AVX2` + Intel iGPU) |
 | **🍏 macOS 15+ (Apple Silicon)** | [**`Minnie-v2.10.1-macos-arm64.dmg`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-macos-arm64.dmg) | **Apple Silicon `M1 – M6`** (`Native Metal`) |
+| **🐧 Linux (Ubuntu / Debian &amp; Portable x64)** | [**`Minnie-v2.10.1-linux-amd64.deb`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-linux-amd64.deb) *(Ubuntu/Debian `.deb`)*<br>[`Minnie-v2.10.1-linux-x64-portable.tar.gz`](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-linux-x64-portable.tar.gz) *(Portable `.tar.gz`)* | **NVIDIA GeForce RTX** (`CUDA` + bundled `cuBLAS`), **AMD Radeon RX** (`ROCm/HIP`), & **Universal Multi-ISA CPU** (`AVX-512` / `AVX-VNNI` / `AVX2` + Intel iGPU) |
 
 ### `v2.10.1` SHA-256 Checksums
 ```text
 6046e9c3ed28a21689158f9e04fea0728b3e18b12146f9107c4a6fc526115274  Minnie-Setup-v2.10.1-win-x64.exe
 203a06745dd0bf679b2881d9711edd3e628b7c36f44b7a0fbedebc9c03067270  Minnie-v2.10.1-win-x64-portable.zip
 dae9b589a215e20598ed409b66eb1c5446762dd76aaae7b0a0f70dc2c38309d0  Minnie-v2.10.1-macos-arm64.dmg
+424f5c971798d1f6bba3ffce834905515b28550232655faeb92f1c6324109db6  Minnie-v2.10.1-linux-amd64.deb
+93d9c24eb6eddfcef43c8d0065c36d5538f9dd4ca94b4e33392c0856da9505db  Minnie-v2.10.1-linux-x64-portable.tar.gz
 ```
 
 ---

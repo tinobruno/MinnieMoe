@@ -112,7 +112,7 @@ async function fetchGitHubReleaseSnapshot() {
     publishedAt: '',
     summary: '',
     releaseUrl: 'https://github.com/tinobruno/MinnieMoe/releases/latest',
-    latestAssets: { windows: null, windows_portable: null, mac: null, linux: null },
+    latestAssets: { windows: null, windows_portable: null, mac: null, linux: null, linux_portable: null },
     checksumLines: [],
   };
 
@@ -146,7 +146,7 @@ async function fetchGitHubReleaseSnapshot() {
     let hasMac = false;
     let hasLinux = false;
 
-    const latestAssets = { windows: null, windows_portable: null, mac: null, linux: null };
+    const latestAssets = { windows: null, windows_portable: null, mac: null, linux: null, linux_portable: null };
 
     // Sum download counts across ALL non-draft releases (including pre-releases if any)
     for (const rel of releases) {
@@ -195,17 +195,24 @@ async function fetchGitHubReleaseSnapshot() {
           latestAssets.windows_portable = info;
         } else if (!latestAssets.mac && low.endsWith('.dmg')) {
           latestAssets.mac = info;
-        } else if (!latestAssets.linux && (low.endsWith('.deb') || (low.includes('linux') && low.endsWith('.tar.gz')))) {
+        } else if (!latestAssets.linux && low.endsWith('.deb')) {
           latestAssets.linux = info;
+        } else if (!latestAssets.linux_portable && low.includes('linux') && (low.endsWith('.tar.gz') || low.endsWith('.appimage'))) {
+          latestAssets.linux_portable = info;
         }
       }
+    }
+    if (!latestAssets.linux && latestAssets.linux_portable) {
+      latestAssets.linux = latestAssets.linux_portable;
     }
 
     const head = published[0] || null;
     const checksumLines = [];
-    for (const key of ['windows', 'windows_portable', 'mac', 'linux']) {
+    const seenChecksums = new Set();
+    for (const key of ['windows', 'windows_portable', 'mac', 'linux', 'linux_portable']) {
       const a = latestAssets[key];
-      if (a && a.sha256) {
+      if (a && a.sha256 && !seenChecksums.has(a.filename)) {
+        seenChecksums.add(a.filename);
         checksumLines.push(`${a.sha256}  ${a.filename}`);
       }
     }
@@ -287,6 +294,7 @@ export default {
             ...(gh.latestAssets.windows_portable ? { windows_portable: gh.latestAssets.windows_portable } : {}),
             mac: buildOsEntry('mac', env.MAC_INSTALLER_URL || DEFAULT_URLS.mac),
             linux: buildOsEntry('linux', env.LINUX_INSTALLER_URL || DEFAULT_URLS.linux),
+            ...(gh.latestAssets.linux_portable ? { linux_portable: gh.latestAssets.linux_portable } : {}),
           },
         },
         200,

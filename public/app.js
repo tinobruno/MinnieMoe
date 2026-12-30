@@ -248,7 +248,7 @@ async function submitWaitlist(ev, source) {
 
   const email = input.value.trim();
   const ua = navigator.userAgent || '';
-  const os = /Mac/i.test(ua) ? 'mac' : (/Win/i.test(ua) ? 'windows' : 'other');
+  const os = /Mac/i.test(ua) ? 'mac' : (/Win/i.test(ua) ? 'windows' : (/Linux/i.test(ua) && !/Android/i.test(ua) ? 'linux' : 'other'));
 
   try {
     const res = await fetch('/api/waitlist', {
