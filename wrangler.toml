@@ -14,6 +14,6 @@ run_worker_first = ["/api/*", "/download/*"]
 # id = "<YOUR_KV_NAMESPACE_ID>"
 
 [vars]
-WIN_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10-win-x64.exe"
-MAC_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-macos-arm64.dmg"
-LINUX_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-linux-amd64.deb"
+WIN_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10.1-win-x64.exe"
+MAC_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/download/v2.10/Minnie-v2.10-macos-arm64.dmg"
+LINUX_INSTALLER_URL = "https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-linux-amd64.deb"

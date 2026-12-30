@@ -22,19 +22,19 @@
 
 ---
 
-## ⬇️ Official Desktop Downloads (`v2.10`)
+## ⬇️ Official Desktop Downloads (`v2.10.1`)
 
 Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, powered by the bare-metal C++17 **`Moecher` / `MinnieTheMoEcher`** runtime) runs private chat, long-term local memory, self-healing live apps & 3D scenes, an authenticated browser assistant, and native GPU image, video & speech synthesis — **100% locally on the Windows PC or Apple Silicon Mac you already own**, with `0` Python, `0` Node.js, and `0` Docker dependencies.
 
 | Platform | Official Download | Supported Hardware |
 | :--- | :--- | :--- |
-| **🪟 Windows 10 / 11 (64-bit)** | [**`Minnie-Setup-v2.10-win-x64.exe`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10-win-x64.exe) *(GUI Installer)*<br>[`Minnie-v2.10-win-x64-portable.zip`](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-win-x64-portable.zip) *(Portable ZIP)* | **NVIDIA GeForce RTX** (`CUDA`), **AMD Radeon RX** (`RDNA 3/4 HIP`), & **Universal Multi-ISA CPU** (`AVX-512` / `AVX-VNNI` / `AVX2` + Intel iGPU) |
-| **🍏 macOS 15+ (Apple Silicon)** | [**`Minnie-v2.10-macos-arm64.dmg`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10-macos-arm64.dmg) | **Apple Silicon `M1 – M6`** (`Native Metal`) |
+| **🪟 Windows 10 / 11 (64-bit)** | [**`Minnie-Setup-v2.10.1-win-x64.exe`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10.1-win-x64.exe) *(GUI Installer)*<br>[`Minnie-v2.10.1-win-x64-portable.zip`](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-win-x64-portable.zip) *(Portable ZIP)* | **NVIDIA GeForce RTX** (`CUDA`), **AMD Radeon RX** (`RDNA 3/4 HIP`), & **Universal Multi-ISA CPU** (`AVX-512` / `AVX-VNNI` / `AVX2` + Intel iGPU) |
+| **🍏 macOS 15+ (Apple Silicon)** | [**`Minnie-v2.10-macos-arm64.dmg`**](https://github.com/tinobruno/MinnieMoe/releases/download/v2.10/Minnie-v2.10-macos-arm64.dmg) | **Apple Silicon `M1 – M6`** (`Native Metal`) |
 
-### `v2.10` SHA-256 Checksums
+### `v2.10.1` SHA-256 Checksums
 ```text
-2ef655185c5f9d648e3e40bace04623d0fbfad426215e5bef565f42c64a05f62  Minnie-Setup-v2.10-win-x64.exe
-1b5508f0553681e571704bed38e69c1605e33507bc05cce16181f4a5c7583334  Minnie-v2.10-win-x64-portable.zip
+6046e9c3ed28a21689158f9e04fea0728b3e18b12146f9107c4a6fc526115274  Minnie-Setup-v2.10.1-win-x64.exe
+203a06745dd0bf679b2881d9711edd3e628b7c36f44b7a0fbedebc9c03067270  Minnie-v2.10.1-win-x64-portable.zip
 80283ec0012eb8075d133ea96e1f553c3725ecfcb9dc767f2c81904ef5372017  Minnie-v2.10-macos-arm64.dmg
 ```
 
