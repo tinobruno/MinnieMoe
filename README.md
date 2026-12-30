@@ -29,13 +29,13 @@ Stop renting intelligence by the month. **MinnieMoe** (`Minnie` Desktop Studio, 
 | Platform | Official Download | Supported Hardware |
 | :--- | :--- | :--- |
 | **🪟 Windows 10 / 11 (64-bit)** | [**`Minnie-Setup-v2.10.1-win-x64.exe`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-Setup-v2.10.1-win-x64.exe) *(GUI Installer)*<br>[`Minnie-v2.10.1-win-x64-portable.zip`](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-win-x64-portable.zip) *(Portable ZIP)* | **NVIDIA GeForce RTX** (`CUDA`), **AMD Radeon RX** (`RDNA 3/4 HIP`), & **Universal Multi-ISA CPU** (`AVX-512` / `AVX-VNNI` / `AVX2` + Intel iGPU) |
-| **🍏 macOS 15+ (Apple Silicon)** | [**`Minnie-v2.10-macos-arm64.dmg`**](https://github.com/tinobruno/MinnieMoe/releases/download/v2.10/Minnie-v2.10-macos-arm64.dmg) | **Apple Silicon `M1 – M6`** (`Native Metal`) |
+| **🍏 macOS 15+ (Apple Silicon)** | [**`Minnie-v2.10.1-macos-arm64.dmg`**](https://github.com/tinobruno/MinnieMoe/releases/latest/download/Minnie-v2.10.1-macos-arm64.dmg) | **Apple Silicon `M1 – M6`** (`Native Metal`) |
 
 ### `v2.10.1` SHA-256 Checksums
 ```text
 6046e9c3ed28a21689158f9e04fea0728b3e18b12146f9107c4a6fc526115274  Minnie-Setup-v2.10.1-win-x64.exe
 203a06745dd0bf679b2881d9711edd3e628b7c36f44b7a0fbedebc9c03067270  Minnie-v2.10.1-win-x64-portable.zip
-80283ec0012eb8075d133ea96e1f553c3725ecfcb9dc767f2c81904ef5372017  Minnie-v2.10-macos-arm64.dmg
+dae9b589a215e20598ed409b66eb1c5446762dd76aaae7b0a0f70dc2c38309d0  Minnie-v2.10.1-macos-arm64.dmg
 ```
 
 ---
