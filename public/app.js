@@ -11,6 +11,7 @@ const state = {
   likesTotal: 0,
   liked: false,
   checksums: null,
+  latestVersion: null,
 };
 
 function formatNum(n) {
@@ -89,11 +90,17 @@ function renderStats() {
     const pre = document.getElementById('checksum-pre');
     if (pre) pre.textContent = state.checksums;
   }
+  if (state.latestVersion) {
+    const titleEl = document.getElementById('dl-modal-title');
+    if (titleEl) titleEl.textContent = `Thank you for downloading Minnie v${state.latestVersion}`;
+    const csHead = document.querySelector('.checksum-drawer-head span');
+    if (csHead) csHead.textContent = `Official v${state.latestVersion} Release SHA-256 Checksums`;
+  }
 }
 
 async function fetchGitHubDownloadsDirect() {
   try {
-    const res = await fetch('https://api.github.com/repos/tinobruno/MinnieMoe/releases?per_page=20', {
+    const res = await fetch('https://api.github.com/repos/tinobruno/MinnieMoe/releases?per_page=100', {
       headers: { Accept: 'application/vnd.github+json' },
     });
     if (!res.ok) return null;
@@ -140,6 +147,7 @@ async function fetchStats() {
       state.likesTotal = data.likes_total ?? 0;
       state.liked = Boolean(data.liked || localStorage.getItem('minnie_liked') === '1');
       if (data.checksums) state.checksums = data.checksums;
+      if (data.latest_version) state.latestVersion = data.latest_version;
     }
     const ghTotal = gh ? gh.total : 0;
     const ghWin = gh ? gh.windows : 0;
@@ -246,11 +254,21 @@ async function submitWaitlist(ev, source) {
     const res = await fetch('/api/waitlist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, os, source }),
+      body: JSON.stringify({
+        email,
+        os,
+        source,
+        notify_releases: source === 'modal' || source === 'release_updates',
+      }),
     });
     if (res.ok) {
       input.value = '';
-      if (msg) msg.textContent = '✓ Added to the minniemoe.net & Mobile early-access list.';
+      if (msg) {
+        msg.textContent =
+          source === 'modal'
+            ? "✓ Subscribed! We'll email you when new Minnie releases & model packs drop."
+            : '✓ Added to the minniemoe.net & Mobile early-access list.';
+      }
     } else if (msg) {
       msg.textContent = 'Could not save right now — please try again.';
     }

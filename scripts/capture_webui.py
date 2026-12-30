@@ -247,6 +247,14 @@ def make_handler(dev_repo: Path, mock_state: MockState):
                     "fast_media_search": True,
                 },
                 "/api/settings/gemini_cli/status": {"ok": True, "logged_in": True, "email": "alex@studio.eu"},
+                "/api/update/status": {
+                    "ok": True,
+                    "enabled": True,
+                    "checked": True,
+                    "update_available": False,
+                    "current_version": "2.10",
+                    "latest_version": "2.10",
+                },
                 "/api/proxy/status": {"ok": True, "enabled": False},
                 "/api/browser/status": {
                     "ok": True,

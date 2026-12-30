@@ -501,9 +501,9 @@ CHAPTERS_PART_2 = [
                 "figure": {
                     "scene": "12_settings_general",
                     "path": "Minnie Studio → Settings → General & Inference",
-                    "caption": "Configure Light/Dark/System theme, optional Hybrid Cloud APIs (including sandboxed Google Ultra OAuth), sampling sliders, Speculative Decoding (MTP), and Zero Decode Bypass (ZDB).",
+                    "caption": "Configure Light/Dark/System theme, zero-telemetry Release Update notifications, optional Hybrid Cloud APIs, sampling sliders, Speculative Decoding (MTP), and Zero Decode Bypass (ZDB).",
                     "callouts": [
-                        ("1", "Theme & Appearance", "Switch instantly between System, crisp Brussels Light, and Studio Dark mode."),
+                        ("1", "Theme, Progress Widget & Zero-Telemetry Update Check", "Switch System/Light/Dark mode and toggle anonymous minniemoe.ai release notifications (with 1-click SHA-256 verified Windows self-update that preserves all models & chats)."),
                         ("2", "Hybrid Cloud APIs & OAuth", "Optionally connect Gemini (API key or sandboxed CLI OAuth), Claude, or OpenAI-compatible endpoints."),
                         ("3", "Inference, Thinking & MTP Speculative Decoding", "Toggle Chain-of-Thought <think> reasoning and Multi-Token Prediction (drafting 2–3 tokens per forward pass for up to 1.8× faster decode)."),
                         ("4", "Zero Decode Bypass (ZDB)", "Enables sub-100ms System-1 classification and yes/no/choice decisions using 0 generated tokens (also exposed at POST /v1/decide)."),
