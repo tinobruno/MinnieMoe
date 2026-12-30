@@ -1,13 +1,37 @@
+# Welcome Google Search, Google AI Overviews, and Gemini Web Chat / Grounding
+User-agent: Googlebot
+Allow: /
+Disallow: /download/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /download/
+Disallow: /api/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /download/
+Disallow: /api/
+
+# Welcome Web Search & Live AI User Assistants on Website & User Manual
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: PerplexityBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /download/
+Disallow: /api/
+
 User-agent: *
 Allow: /
 Disallow: /download/
 Disallow: /api/
 
-# Statutory EU TDM Opt-Out for Non-Reciprocal Closed AI Crawlers (AI-GPL v1.0 / EU AI Act Art. 53(1)(c))
+# Opt-out background bulk training scrapers
 User-agent: ClaudeBot
-User-agent: Claude-Web
-User-agent: Claude-User
-User-agent: Claude-SearchBot
 User-agent: anthropic-ai
 Disallow: /
 
+Sitemap: https://minniemoe.ai/sitemap.xml

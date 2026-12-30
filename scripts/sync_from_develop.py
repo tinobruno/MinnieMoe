@@ -273,7 +273,7 @@ def save_state(state: dict):
 
 def auto_commit_local(dev_sha: str, undocumented: dict[str, list[str]]):
     # Stage only User Manual artifacts & sync state — never stage unrelated edits in MinnieMoe
-    stage_Targets = ["public/manual", "scripts/.manual_sync_state.json"]
+    stage_Targets = ["public/manual", "public/sitemap.xml", "scripts/.manual_sync_state.json"]
     if UNDOCUMENTED_REPORT.exists():
         stage_Targets.append("scripts/UNDOCUMENTED_FEATURES.md")
     subprocess.run(["git", "-C", str(MINNIEMOE_ROOT), "add", "--", *stage_Targets], check=False)

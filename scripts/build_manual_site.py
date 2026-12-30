@@ -85,8 +85,7 @@ def render_head(page_title: str, description: str, canonical_path: str) -> str:
   <meta property="og:url" content="https://minniemoe.ai{esc(canonical_path)}" />
   <meta property="og:image" content="https://minniemoe.ai/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="tdm-reservation" content="1" />
-  <meta name="tdm-policy" content="https://ai-gpl.org/licenses/1.0" />
+  <link rel="canonical" href="https://minniemoe.ai{esc(canonical_path)}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -436,6 +435,23 @@ def build_search_index() -> list[dict]:
     return entries
 
 
+def build_sitemap_xml() -> str:
+    urls = [
+        ("https://minniemoe.ai/", "1.0"),
+        ("https://minniemoe.ai/manual/", "0.9"),
+    ]
+    for ch in ALL_CHAPTERS:
+        urls.append((f"https://minniemoe.ai/manual/{ch['slug']}.html", "0.8"))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, prio in urls:
+        lines.append(f"  <url><loc>{esc(loc)}</loc><priority>{prio}</priority></url>")
+    lines.append("</urlset>\n")
+    return "\n".join(lines)
+
+
 def compile_manual_site():
     MANUAL_OUT_DIR.mkdir(parents=True, exist_ok=True)
     (MANUAL_OUT_DIR / "index.html").write_text(build_hub_index_page(), encoding="utf-8")
@@ -450,6 +466,10 @@ def compile_manual_site():
     idx_path = MANUAL_OUT_DIR / "search-index.json"
     idx_path.write_text(json.dumps(idx_data, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Built {idx_path.name} ({len(idx_data)} searchable sections)")
+
+    sitemap_path = MINNIEMOE_ROOT / "public" / "sitemap.xml"
+    sitemap_path.write_text(build_sitemap_xml(), encoding="utf-8")
+    print(f"Built {sitemap_path.name} ({2 + len(ALL_CHAPTERS)} URLs)")
 
 
 if __name__ == "__main__":
