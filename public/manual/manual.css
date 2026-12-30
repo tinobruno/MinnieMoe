@@ -1046,6 +1046,9 @@ body.manual-body {
 }
 
 @media (max-width: 640px) {
+  .firewall-guide-grid {
+    grid-template-columns: 1fr !important;
+  }
   .chapter-pager {
     grid-template-columns: 1fr;
   }

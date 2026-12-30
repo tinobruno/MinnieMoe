@@ -339,6 +339,12 @@ CHAPTERS_PART_2 = [
                         ("3", "Discovered LAN Peers", "Click 'Route Chat Here' on any peer to chat directly on its GPU from your current screen, or launch any of its published Remote Agents."),
                     ],
                 },
+                "after_html": """
+<div class="manual-callout tip">
+  <div class="manual-callout-title">💡 On-Demand Activation &amp; 1-Click Windows Firewall Unblock</div>
+  To keep first launch completely free of OS network popups, Minnie stays strictly on <code>127.0.0.1</code> until the first time you open <strong>Swarm</strong> or <strong>Android App</strong>, then activates Wi-Fi discovery live in-process without reloading your GPU model. On Windows, if a past <em>Cancel</em> click or Wi-Fi profile mismatch ever blocks discovery, Minnie automatically detects the rule via Win32 COM and displays a <strong>1-click <code>🔓 Allow in Windows Firewall</code> button</strong> at the top of the panel.
+</div>
+""",
             },
             {
                 "id": "distributed-pipeline-composer",

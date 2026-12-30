@@ -942,6 +942,8 @@ SWARM_PEERS_DEMO = [
 
 SWARM_STATUS_STANDALONE = {
     "ok": True,
+    "lan_bound": True,
+    "firewall": {"supported": True, "needs_unblock": False, "has_block_rule": False},
     "udp_port": 48001,
     "swarm_rpc_port": 8001,
     "config": {
@@ -974,6 +976,8 @@ SWARM_STATUS_STANDALONE = {
 
 SWARM_STATUS_ACTIVE_PIPELINE = {
     "ok": True,
+    "lan_bound": True,
+    "firewall": {"supported": True, "needs_unblock": False, "has_block_rule": False},
     "udp_port": 48001,
     "swarm_rpc_port": 8001,
     "config": {
@@ -1110,6 +1114,7 @@ PIPELINE_PROPOSAL = {
 LAN_COMPANION_IDLE = {
     "ok": True,
     "lan_listening": True,
+    "firewall": {"supported": True, "needs_unblock": False, "has_block_rule": False},
     "port": 8001,
     "http_port": 8001,
     "lan_ips": ["192.168.1.24"],
@@ -1131,6 +1136,7 @@ LAN_COMPANION_IDLE = {
 LAN_COMPANION_PENDING = {
     "ok": True,
     "lan_listening": True,
+    "firewall": {"supported": True, "needs_unblock": False, "has_block_rule": False},
     "port": 8001,
     "http_port": 8001,
     "lan_ips": ["192.168.1.24"],

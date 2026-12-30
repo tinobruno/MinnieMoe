@@ -12,12 +12,20 @@
     "title": "1. Installing & Launching Minnie in 60 Seconds",
     "url": "/manual/01-getting-started.html#install-and-launch",
     "keywords": "install windows mac dmg setup smartscreen portable first launch",
-    "snippet": "Getting Minnie running on your personal computer requires zero command-line knowledge or developer tools: 1 Download for Your Computer: On Windows 10/11 (64-bit) , run Minnie-Setup-v2.1...",
-    "text": "Getting Minnie running on your personal computer requires zero command-line knowledge or developer tools: 1 Download for Your Computer: On Windows 10/11 (64-bit) , run Minnie-Setup-v2.10-win-x64.exe (or unzip the portable archive and double-click Minnie.exe ). On Apple Silicon Mac (M1–M6) , open Minnie-v2.10-macos-arm64.dmg and drag Minnie.app to Applications . 2 First-Launch OS Prompt: If Windows SmartScreen shows \"Windows protected your PC\" , click More info → Run anyway . On macOS, if prompted on first launch, open System Settings → Privacy & Security → Open Anyway . 3 Automatic Hardware Probe: Before showing a single menu, Minnie probes your GPU (NVIDIA CUDA, AMD Radeon HIP, Apple Metal, or CPU AVX-512/AVX2 + Intel iGPU), available VRAM, Unified/System RAM, and PCIe link speed."
+    "snippet": "Getting Minnie running on your personal computer requires zero command-line knowledge, zero Administrator rights, and zero developer tools: 1 Download for Your Computer: On Windows 10/1...",
+    "text": "Getting Minnie running on your personal computer requires zero command-line knowledge, zero Administrator rights, and zero developer tools: 1 Download for Your Computer: On Windows 10/11 (64-bit) , run Minnie-Setup-v2.10-win-x64.exe (or unzip the portable archive and double-click Minnie.exe ). On Apple Silicon Mac (M1–M6) , open Minnie-v2.10-macos-arm64.dmg and drag Minnie.app to Applications . 2 First-Launch OS Prompt: If Windows SmartScreen shows \"Windows protected your PC\" , click More info → Run anyway . On macOS, if prompted on first launch, open System Settings → Privacy & Security → Open Anyway . 3 Automatic Hardware Probe: Before showing a single menu, Minnie probes your GPU (NVIDIA CUDA, AMD Radeon HIP, Apple Metal, or CPU AVX-512/AVX2 + Intel iGPU), available VRAM, Unified/System RAM, and PCIe link speed."
   },
   {
     "chapter": "Chapter 01 • First Launch & Model Hub",
-    "title": "2. Choosing What You Want to Do (1-Click Presets)",
+    "title": "2. Zero-Popup First Launch & the On-Demand Windows Firewall Prompt",
+    "url": "/manual/01-getting-started.html#windows-security-prompts",
+    "keywords": "windows security firewall allow public private networks moecher.exe cancel allow lan swarm unblock 1-click",
+    "snippet": "On a fresh installation, Minnie starts strictly on 127.0.0.1 (your local computer only) — so single-PC users see zero Windows Firewall popups on first launch . Windows Defender Firewall...",
+    "text": "On a fresh installation, Minnie starts strictly on 127.0.0.1 (your local computer only) — so single-PC users see zero Windows Firewall popups on first launch . Windows Defender Firewall only displays its one-time prompt when you explicitly open the Swarm tab or Android App companion to connect devices on your home Wi-Fi: SHOWN ONLY WHEN YOU OPEN SWARM OR ANDROID APP Why does Windows ask this when enabling Swarm or Phone Pairing? moecher.exe is Minnie's built-in C++ GPU/CPU engine. It never opens your PC to the internet or connects to cloud servers. When you open Swarm or Android App , Minnie activates local home Wi-Fi discovery ( UDP 48001 ) live in-process without reloading your model. ✓ Recommended (So Home Wi-Fi Always Works): Keep the pre-selected box checked, also check Private networks (so both boxes are ticked), and click Allow . Windows 11 labels most home Wi-Fi routers \"Public\" by default, so checking both guarantees seamless home discovery while Minnie's C++ engine blocks non-LAN internet IPs. ✓ Clicked Cancel by Mistake? 1-Click Unblock Built In: Single-PC features still work 100% normally if you click Cancel — and if you ever want Swarm or Phone pairing later, Minnie automatically detects the Windows Firewall block rule and shows a 1-click 🔓 Allow in Windows Firewall button right inside the Swarm and Android App panels!"
+  },
+  {
+    "chapter": "Chapter 01 • First Launch & Model Hub",
+    "title": "3. Choosing What You Want to Do (1-Click Presets)",
     "url": "/manual/01-getting-started.html#use-case-categories",
     "keywords": "good for everything creative tasks coding business education science categories recommended model download",
     "snippet": "You never have to guess quantization formats or parameter counts. Pick one of the six plain-language goal cards at the top of the Minnie Hub, and Minnie automatically matches your goal ...",
@@ -25,7 +33,7 @@
   },
   {
     "chapter": "Chapter 01 • First Launch & Model Hub",
-    "title": "3. Pre-Bundling Image, Video & Voice Packs",
+    "title": "4. Pre-Bundling Image, Video & Voice Packs",
     "url": "/manual/01-getting-started.html#creative-preset-bundle",
     "keywords": "creative tasks bundle flux wan video f5 tts audio packs predownload",
     "snippet": "When you click the 🎨 Creative Tasks card, Minnie selects a Vision-capable director model that coordinates seamlessly with native GPU diffusion and audio pipelines — and lets you bundle ...",
@@ -33,7 +41,7 @@
   },
   {
     "chapter": "Chapter 01 • First Launch & Model Hub",
-    "title": "4. Multi-GPU Selection & PCIe Topology Inspector",
+    "title": "5. Multi-GPU Selection & PCIe Topology Inspector",
     "url": "/manual/01-getting-started.html#multi-gpu-topology",
     "keywords": "multi gpu 2 gpus pcie gen4 gen5 nvlink tensor parallelism pipeline parallelism picker",
     "snippet": "If your desktop or workstation has two graphics cards (or if you want to verify that your single GPU is seated in a full-speed ×16 slot rather than a throttled riser), click the PCIe / ...",
@@ -41,7 +49,7 @@
   },
   {
     "chapter": "Chapter 01 • First Launch & Model Hub",
-    "title": "5. Advanced Mode: Security Sandbox & Specific Model Catalog",
+    "title": "6. Advanced Mode: Security Sandbox & Specific Model Catalog",
     "url": "/manual/01-getting-started.html#advanced-mode-permissions",
     "keywords": "advanced mode permissions safe mode workspace sandbox allow file write host exec hugging face catalog pipeline standby",
     "snippet": "Click Advanced Mode — Specific Models, Optional Downloads & Agentic Permissions at the bottom of the Launcher to take granular control over runtime safety and browse every individual Hu...",
@@ -285,7 +293,7 @@
     "url": "/manual/10-swarm-and-mobile.html#lan-swarm-and-routing",
     "keywords": "lan swarm discovery peers route chat remote agents cross vendor cuda amd radeon apple metal",
     "snippet": "Open the Swarm tab on any computer running Minnie on your home or office network. Nodes discover each other automatically over local UDP broadcast — even across completely different har...",
-    "text": "Open the Swarm tab on any computer running Minnie on your home or office network. Nodes discover each other automatically over local UDP broadcast — even across completely different hardware architectures (e.g. a Windows NVIDIA RTX desktop, an AMD Radeon workstation, and an Apple Silicon MacBook): This Node Identity & Config: Customize your node's friendly name and choose whether LAN peers may route prompts, trigger agents, or send pipeline invitations. Active Distributed Pipeline Topology: Shows live Master + Worker rank layer splits (e.g. Layers 0–31 on RTX 5060 Ti + Layers 32–63 on Radeon RX 9070 XT = 32 GB pooled VRAM). Discovered LAN Peers: Click 'Route Chat Here' on any peer to chat directly on its GPU from your current screen, or launch any of its published Remote Agents."
+    "text": "Open the Swarm tab on any computer running Minnie on your home or office network. Nodes discover each other automatically over local UDP broadcast — even across completely different hardware architectures (e.g. a Windows NVIDIA RTX desktop, an AMD Radeon workstation, and an Apple Silicon MacBook): 💡 On-Demand Activation & 1-Click Windows Firewall Unblock To keep first launch completely free of OS network popups, Minnie stays strictly on 127.0.0.1 until the first time you open Swarm or Android App , then activates Wi-Fi discovery live in-process without reloading your GPU model. On Windows, if a past Cancel click or Wi-Fi profile mismatch ever blocks discovery, Minnie automatically detects the rule via Win32 COM and displays a 1-click 🔓 Allow in Windows Firewall button at the top of the panel. This Node Identity & Config: Customize your node's friendly name and choose whether LAN peers may route prompts, trigger agents, or send pipeline invitations. Active Distributed Pipeline Topology: Shows live Master + Worker rank layer splits (e.g. Layers 0–31 on RTX 5060 Ti + Layers 32–63 on Radeon RX 9070 XT = 32 GB pooled VRAM). Discovered LAN Peers: Click 'Route Chat Here' on any peer to chat directly on its GPU from your current screen, or launch any of its published Remote Agents."
   },
   {
     "chapter": "Chapter 10 • LAN Swarm, Pipeline & Phone App",

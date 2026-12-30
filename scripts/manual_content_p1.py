@@ -36,7 +36,7 @@ CHAPTERS_PART_1 = [
                 "title": "1. Installing & Launching Minnie in 60 Seconds",
                 "keywords": "install windows mac dmg setup smartscreen portable first launch",
                 "html": """
-<p>Getting Minnie running on your personal computer requires zero command-line knowledge or developer tools:</p>
+<p>Getting Minnie running on your personal computer requires zero command-line knowledge, zero Administrator rights, and zero developer tools:</p>
 <ol class="steps-list">
   <li>
     <span class="step-num">1</span>
@@ -54,8 +54,37 @@ CHAPTERS_PART_1 = [
 """,
             },
             {
+                "id": "windows-security-prompts",
+                "title": "2. Zero-Popup First Launch & the On-Demand Windows Firewall Prompt",
+                "keywords": "windows security firewall allow public private networks moecher.exe cancel allow lan swarm unblock 1-click",
+                "html": """
+<p>On a fresh installation, Minnie starts strictly on <code>127.0.0.1</code> (your local computer only) — so <strong>single-PC users see zero Windows Firewall popups on first launch</strong>. Windows Defender Firewall only displays its one-time prompt when you explicitly open the <strong><code>Swarm</code></strong> tab or <strong><code>Android App</code></strong> companion to connect devices on your home Wi-Fi:</p>
+
+<div class="firewall-guide-grid" style="display:grid;grid-template-columns:minmax(220px,310px) minmax(0,1fr);gap:1.5rem;align-items:center;background:var(--bg-subtle);border:1px solid var(--border-hairline);border-radius:var(--radius-lg);padding:1.35rem;margin:1.25rem 0 1.5rem;">
+  <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border-strong);box-shadow:0 10px 28px rgba(18,19,23,0.12);max-width:310px;margin:0 auto;">
+    <img src="/manual/assets/01_win_firewall_prompt.png" alt="Windows Security Firewall prompt for moecher.exe" loading="lazy" style="width:100%;height:auto;display:block;" />
+  </div>
+  <div>
+    <div style="font-family:var(--font-mono);font-size:0.73rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent-blue);margin-bottom:0.4rem;">SHOWN ONLY WHEN YOU OPEN SWARM OR ANDROID APP</div>
+    <h3 style="margin:0 0 0.6rem;font-size:1.15rem;">Why does Windows ask this when enabling Swarm or Phone Pairing?</h3>
+    <p style="margin-bottom:0.85rem;font-size:0.93rem;">
+      <strong><code>moecher.exe</code></strong> is Minnie's built-in C++ GPU/CPU engine. It <strong>never</strong> opens your PC to the internet or connects to cloud servers. When you open <strong>Swarm</strong> or <strong>Android App</strong>, Minnie activates local home Wi-Fi discovery (<code>UDP 48001</code>) live in-process without reloading your model.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.9rem;color:var(--text-secondary);">
+      <div style="background:#ffffff;border:1px solid var(--border-hairline);border-radius:10px;padding:0.7rem 0.9rem;">
+        <strong style="color:var(--accent-green);">✓ Recommended (So Home Wi-Fi Always Works):</strong> Keep the pre-selected box checked, <strong>also check <code>Private networks</code></strong> (so both boxes are ticked), and click <strong>Allow</strong>. Windows 11 labels most home Wi-Fi routers "Public" by default, so checking both guarantees seamless home discovery while Minnie's C++ engine blocks non-LAN internet IPs.
+      </div>
+      <div style="background:#ffffff;border:1px solid var(--border-hairline);border-radius:10px;padding:0.7rem 0.9rem;">
+        <strong style="color:var(--text-primary);">✓ Clicked Cancel by Mistake? 1-Click Unblock Built In:</strong> Single-PC features still work 100% normally if you click <strong>Cancel</strong> — and if you ever want Swarm or Phone pairing later, Minnie automatically detects the Windows Firewall block rule and shows a <strong>1-click <code>🔓 Allow in Windows Firewall</code> button</strong> right inside the <code>Swarm</code> and <code>Android App</code> panels!
+      </div>
+    </div>
+  </div>
+</div>
+""",
+            },
+            {
                 "id": "use-case-categories",
-                "title": "2. Choosing What You Want to Do (1-Click Presets)",
+                "title": "3. Choosing What You Want to Do (1-Click Presets)",
                 "keywords": "good for everything creative tasks coding business education science categories recommended model download",
                 "html": """
 <p>You never have to guess quantization formats or parameter counts. Pick one of the <strong>six plain-language goal cards</strong> at the top of the Minnie Hub, and Minnie automatically matches your goal to the fastest model that fits cleanly on your hardware:</p>
@@ -82,7 +111,7 @@ CHAPTERS_PART_1 = [
             },
             {
                 "id": "creative-preset-bundle",
-                "title": "3. Pre-Bundling Image, Video & Voice Packs",
+                "title": "4. Pre-Bundling Image, Video & Voice Packs",
                 "keywords": "creative tasks bundle flux wan video f5 tts audio packs predownload",
                 "html": """
 <p>When you click the <strong>🎨 Creative Tasks</strong> card, Minnie selects a Vision-capable director model that coordinates seamlessly with native GPU diffusion and audio pipelines — and lets you bundle the multimedia packs right away (or let Creative Studio auto-download them on demand later):</p>
@@ -100,7 +129,7 @@ CHAPTERS_PART_1 = [
             },
             {
                 "id": "multi-gpu-topology",
-                "title": "4. Multi-GPU Selection & PCIe Topology Inspector",
+                "title": "5. Multi-GPU Selection & PCIe Topology Inspector",
                 "keywords": "multi gpu 2 gpus pcie gen4 gen5 nvlink tensor parallelism pipeline parallelism picker",
                 "html": """
 <p>If your desktop or workstation has <strong>two graphics cards</strong> (or if you want to verify that your single GPU is seated in a full-speed <code>×16</code> slot rather than a throttled riser), click the <strong>PCIe / GPUs ▾</strong> button in the top bar:</p>
@@ -119,7 +148,7 @@ CHAPTERS_PART_1 = [
             },
             {
                 "id": "advanced-mode-permissions",
-                "title": "5. Advanced Mode: Security Sandbox & Specific Model Catalog",
+                "title": "6. Advanced Mode: Security Sandbox & Specific Model Catalog",
                 "keywords": "advanced mode permissions safe mode workspace sandbox allow file write host exec hugging face catalog pipeline standby",
                 "html": """
 <p>Click <strong>Advanced Mode — Specific Models, Optional Downloads &amp; Agentic Permissions</strong> at the bottom of the Launcher to take granular control over runtime safety and browse every individual Hugging Face model pack:</p>
