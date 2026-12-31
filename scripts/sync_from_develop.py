@@ -137,6 +137,7 @@ DOCUMENTED_SURFACES: dict[str, list[str]] = {
         "list_directory",
         "queue_oauth_action",
         "read_file",
+        "record_video",
         "search_files",
         "search_past_chats",
         "send_notification",

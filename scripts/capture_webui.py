@@ -275,6 +275,17 @@ def make_handler(dev_repo: Path, mock_state: MockState):
                     "height": 680,
                     "jpeg_base64": mock_state.browser_jpeg_b64,
                 },
+                "/api/recorder/status": {
+                    "ok": True,
+                    "recording": False,
+                    "source": "minnie_window",
+                    "latest_file_name": "minnie_rec_20261231_demo.mp4",
+                    "media_url": "/v1/studio/media?path=minnie_rec_20261231_demo.mp4",
+                    "duration_sec": 28.4,
+                    "width": 1920,
+                    "height": 1080,
+                    "fps": 15,
+                },
             }
             if p in routes:
                 return self._send_json(routes[p])
@@ -956,6 +967,75 @@ def build_scenes() -> list[dict]:
                 if (emptyOv) emptyOv.style.display = 'none';
                 const urlInp = document.getElementById('agb-url-input');
                 if (urlInp) urlInp.value = 'https://mijn.fluvius.be/energy-portal/2026';
+                __manualHelpers.hideToasts();
+            """,
+        },
+        {
+            "id": "08_inline_chat_approval_and_recorder",
+            "page": "webui",
+            "wait_ms": 550,
+            "js": """
+                __manualHelpers.populateSampleChat({ withVision: false, agentic: false });
+                closePreviewPanel();
+                const msgs = document.getElementById('messages-container');
+                if (msgs) {
+                    msgs.innerHTML = '';
+                    const uDiv = document.createElement('div');
+                    uDiv.className = 'message user';
+                    uDiv.innerHTML = '<div class="msg-content"><div class="main-content-text">Record a quick demo video of our work and prepare a LinkedIn announcement post for MinnieMoe!</div></div>';
+                    msgs.appendChild(uDiv);
+
+                    const aDiv = document.createElement('div');
+                    aDiv.className = 'message assistant';
+                    aDiv.innerHTML = '<div class="msg-content"><div class="main-content-text"><p>I saved our session video and staged your LinkedIn post right below — review, edit inline, or share in one click:</p></div></div>';
+                    msgs.appendChild(aDiv);
+
+                    if (typeof MinnieInlineUX !== 'undefined') {
+                        MinnieInlineUX.mountApprovalCard(aDiv, {
+                            id: 'act_demo_linkedin_01',
+                            provider: 'browser_session',
+                            action_type: 'browser_submit',
+                            target_url: 'https://www.linkedin.com/feed/',
+                            title: 'Feed | LinkedIn',
+                            content: '🚀 MinnieMoe is now available free for Windows, Apple Silicon Mac & Linux!\\n\\n100% local MoE chat, Creative Studio, 3D Workbench & authenticated browser automation in one pure C++17 binary — €0.00/month at minniemoe.ai.',
+                            browser_meta: { button_label: 'Post' }
+                        }, { suppressAutoResume: true });
+
+                        const vCard = MinnieInlineUX.mountRecordedVideoCard(aDiv, {
+                            file_name: 'minnie_rec_20261231_demo.mp4',
+                            duration_sec: 28.4,
+                            width: 1920,
+                            height: 1080,
+                            size_bytes: 6480000
+                        });
+                        if (vCard) {
+                            const vidEl = vCard.querySelector('video');
+                            if (vidEl) {
+                                const cv = document.createElement('canvas');
+                                cv.width = 960; cv.height = 360;
+                                const ctx = cv.getContext('2d');
+                                const g = ctx.createLinearGradient(0, 0, 960, 360);
+                                g.addColorStop(0, '#111827'); g.addColorStop(1, '#1e293b');
+                                ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 360);
+                                ctx.fillStyle = 'rgba(59,130,246,0.18)';
+                                ctx.fillRect(36, 34, 410, 292);
+                                ctx.fillStyle = 'rgba(16,185,129,0.16)';
+                                ctx.fillRect(468, 34, 456, 292);
+                                ctx.fillStyle = '#e5e7eb'; ctx.font = '600 18px Inter, sans-serif';
+                                ctx.fillText('Minnie Session Walkthrough · 1080p MP4 (00:28)', 56, 76);
+                                ctx.fillStyle = '#94a3b8'; ctx.font = '14px Inter, sans-serif';
+                                ctx.fillText('Chat Mode  →  Live 3D & App Studio  →  1-Click LinkedIn Post', 56, 108);
+                                ctx.fillStyle = '#34d399'; ctx.font = '600 15px monospace';
+                                ctx.fillText('● REC  1920×1080 H.264  •  100% Local GPU', 492, 76);
+                                vidEl.removeAttribute('src');
+                                vidEl.poster = cv.toDataURL('image/jpeg', 0.9);
+                                vidEl.style.height = '210px';
+                                vidEl.style.objectFit = 'cover';
+                            }
+                        }
+                    }
+                    msgs.scrollTop = msgs.scrollHeight;
+                }
                 __manualHelpers.hideToasts();
             """,
         },
