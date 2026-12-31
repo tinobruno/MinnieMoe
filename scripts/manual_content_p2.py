@@ -120,24 +120,24 @@ CHAPTERS_PART_2 = [
             {
                 "id": "inline-chat-approvals-and-video-recorder",
                 "title": "2. Seamless Inline Chat Sign-In, 1-Click Approvals & Session Video Recorder (● Rec)",
-                "keywords": "inline chat approval embedded browser login chat mode record_video screen recorder mp4 save share telegram whatsapp linkedin x twitter reddit youtube",
+                "keywords": "inline chat approval embedded browser login chat mode record_video screen recorder mp4 fast forward 2x 3x 4x demo speed save share telegram whatsapp linkedin x twitter reddit youtube",
                 "html": """
 <p>You never have to switch out of <strong><code>Chat</code></strong> mode or hunt through side-panel tabs when Minnie interacts with websites, prepares a public post, or records a walkthrough video of your work:</p>
 <ul>
   <li><strong>Embedded Browser Sign-In Right Inside Chat:</strong> Whenever a website needs a one-time login, QR scan, or SSO verification in Chat Mode, Minnie embeds a live interactive browser canvas directly inside the message bubble (with a 1-click <strong><code>Native Window</code></strong> option for Google/Microsoft/Apple SSO popups and passkeys). Click <strong><code>Done — Continue</code></strong> and Minnie resumes automatically.</li>
-  <li><strong>1-Click Inline Approval Cards:</strong> Composer openers (like <em>"Start a post"</em>) open freely while final public submit clicks render an <strong>Inline Approval Card</strong> right inside your chat stream — edit wording inline and click <strong><code>Approve &amp; Publish</code></strong> in one click with automatic turn continuation.</li>
-  <li><strong><code>● Rec</code> Session Video Recorder &amp; Instant Share (<code>record_video</code>):</strong> Click <strong><code>● Rec</code></strong> in the top header (or ask Minnie in plain language to <em>"start recording what we're doing"</em>) to capture the <strong>Minnie Studio Window</strong>, the <strong>Live Agent Browser</strong>, or your <strong>Full Screen</strong> directly to an H.264 <code>.mp4</code> file. When stopped, an inline video player card lets you <strong>Save As</strong>, <strong>Show File</strong>, send the MP4 straight to <strong>Telegram</strong> or <strong>WhatsApp</strong>, or stage a video post on <strong>LinkedIn</strong>, <strong>X / Twitter</strong>, <strong>Reddit</strong>, <strong>YouTube</strong>, or <strong>Facebook</strong>.</li>
+  <li><strong>1-Click Inline Approval Cards:</strong> Composer openers (like <em>"Start a post"</em>) open freely while final public submit clicks render an <strong>Inline Approval Card</strong> right inside your chat stream — edit wording inline and click <strong><code>Approve &amp; Publish</code></strong> for instant confirmation without extra turn round-trips.</li>
+  <li><strong><code>● Rec</code> Session Video Recorder, <code>2× / 3× / 4×</code> Fast Demo Export &amp; Instant Share (<code>record_video</code>):</strong> Click <strong><code>● Rec</code></strong> in the top header (or ask Minnie in plain language to <em>"start recording what we're doing"</em>) to capture the <strong>Minnie Studio Window</strong>, the <strong>Live Agent Browser</strong>, or your <strong>Full Screen</strong> directly to an H.264 <code>.mp4</code> file. When stopped, an inline video player card lets you export a punchy <strong><code>2×</code> / <code>3×</code> / <code>4×</code> Fast Demo</strong> clip in one click, <strong>Save As</strong>, <strong>Show File</strong>, send the MP4 straight to <strong>Telegram</strong> or <strong>WhatsApp</strong>, or stage a video post on <strong>LinkedIn</strong>, <strong>X / Twitter</strong>, <strong>Reddit</strong>, <strong>YouTube</strong>, or <strong>Facebook</strong>.</li>
 </ul>
 """,
                 "figure": {
                     "scene": "08_inline_chat_approval_and_recorder",
                     "path": "Minnie Studio → Chat Mode → Inline Approval Card & ● Rec Session Video Share Card",
-                    "caption": "Approve or edit outbound posts directly inside Chat Mode, record MP4 walkthrough videos from the topbar ● Rec button, and send or share them to Telegram, WhatsApp, LinkedIn, X, or Reddit in one click.",
+                    "caption": "Approve or edit outbound posts directly inside Chat Mode, record MP4 walkthrough videos from the topbar ● Rec button, export compact 2×/3×/4× fast-forward clips, and share them to Telegram, WhatsApp, LinkedIn, X, or Reddit in one click.",
                     "callouts": [
                         ("1", "Topbar ● Rec MP4 Recorder", "Click to record Minnie Studio, the Live Agent Browser, or Full Screen with a live timer pill — or invoke via natural language (record_video)."),
-                        ("2", "Inline Chat Approval Card", "Review staged posts right inside the conversation, tweak text inline, and click Approve & Publish with automatic continuation."),
-                        ("3", "Saved Session Video Player & File Actions", "Preview your recorded .mp4 inline, download with Save As, or highlight the file in Explorer / Finder."),
-                        ("4", "1-Click Messaging & Social Video Share", "Send the MP4 directly to Telegram or WhatsApp, or attach it into LinkedIn, X, Reddit, YouTube, or Facebook composers gated by your approval."),
+                        ("2", "Inline Chat Approval Card", "Review staged posts right inside the conversation, tweak text inline, and click Approve & Publish for instant confirmation."),
+                        ("3", "Saved Session Video & 1×/2×/3×/4× Demo Speed", "Preview your recorded .mp4 inline, export a compact 2×/3×/4× fast-forward H.264 demo clip in one click, or reveal the file in Explorer / Finder."),
+                        ("4", "1-Click Messaging & Social Video Share", "Send the active MP4 directly to Telegram or WhatsApp, or attach it into LinkedIn, X, Reddit, YouTube, or Facebook composers gated by your approval."),
                     ],
                 },
             },
