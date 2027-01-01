@@ -2,9 +2,9 @@
 // Serves /download/:os, /api/version, /api/stats, /api/like, /api/waitlist, /api/admin
 // and delegates all static files to ./public via env.ASSETS.
 
-const DEFAULT_VERSION = '2.11.1';
+const DEFAULT_VERSION = '2.11.2';
 const DEFAULT_URLS = {
-  windows: 'https://github.com/tinobruno/MinnieMoe/releases/download/v2.11.1/Minnie-Setup-v2.11.1-win-x64.exe',
+  windows: 'https://github.com/tinobruno/MinnieMoe/releases/download/v2.11.2/Minnie-Setup-v2.11.2-win-x64.exe',
   mac: 'https://github.com/tinobruno/MinnieMoe/releases/download/v2.10.1/Minnie-v2.10.1-macos-arm64.dmg',
   linux: 'https://github.com/tinobruno/MinnieMoe/releases/download/v2.10.1/Minnie-v2.10.1-linux-amd64.deb',
 };
